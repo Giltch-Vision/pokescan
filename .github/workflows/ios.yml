@@ -1,0 +1,58 @@
+name: App iOS (.ipa)
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && cd ios && xcodegen
+      - name: Tests et captures d'écran
+        working-directory: ios
+        run: |
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          set -o pipefail
+          xcodebuild test -project PokeScan.xcodeproj -scheme PokeScan -destination "id=$UDID" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|warning: unre|Test Case|\*\* TEST|failed" 
+          APP=$(find dd/Build/Products -name PokeScan.app | head -1)
+          xcrun simctl install "$UDID" "$APP"; mkdir -p shots
+          for t in annuaire scan alertes reglages; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.pokescan.app -demo -tab $t; sleep 12
+            xcrun simctl io "$UDID" screenshot shots/$t.png
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures, path: "ios/shots" }
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && cd ios && xcodegen
+      - name: Compiler l'IPA non signé
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build -project PokeScan.xcodeproj -scheme PokeScan -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | grep -E "error:|\*\* BUILD"
+          mkdir Payload && cp -r dd/Build/Products/Release-iphoneos/PokeScan.app Payload/
+          zip -qry PokeScan.ipa Payload && ls -la PokeScan.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: ipa, path: ios/PokeScan.ipa }
+  release:
+    needs: [test, ipa]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: ipa }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" PokeScan.ipa --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "PokéScan 1.0.${{ github.run_number }}" --notes "IPA non signé, à installer avec Sideloadly ou AltStore (voir README)."

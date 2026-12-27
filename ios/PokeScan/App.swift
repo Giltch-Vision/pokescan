@@ -1,0 +1,49 @@
+import SwiftUI
+
+@main
+struct PokeScanApp: App {
+    @StateObject private var store: CardStore
+
+    init() {
+        // Mode démo pour les captures d'écran automatiques : aucune donnée réelle touchée.
+        let demo = CommandLine.arguments.contains("-demo")
+        let s = demo ? CardStore(file: FileManager.default.temporaryDirectory.appending(path: "demo-\(UUID()).json")) : CardStore()
+        if demo { Demo.cards.forEach(s.add) }
+        _store = StateObject(wrappedValue: s)
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+                .tint(.red)
+                .task { store.usdToEur = await ScanService.shared.usdToEur() }
+        }
+    }
+}
+
+struct RootView: View {
+    @State private var tab = UserDefaults.standard.string(forKey: "tab") ?? "annuaire"
+    var body: some View {
+        TabView(selection: $tab) {
+            DirectoryView().tabItem { Label("Annuaire", systemImage: "books.vertical.fill") }.tag("annuaire")
+            ScanView().tabItem { Label("Scanner", systemImage: "camera.viewfinder") }.tag("scan")
+            SignalsView().tabItem { Label("Alertes", systemImage: "bell.badge.fill") }.tag("alertes")
+            SettingsView().tabItem { Label("Réglages", systemImage: "gearshape.fill") }.tag("reglages")
+        }
+    }
+}
+
+enum Demo {
+    static let cards: [ScannedCard] = [
+        ScannedCard(name: "Dracaufeu-ex", setName: "151", setId: "sv03.5", releaseDate: "2023-09-22", number: "199",
+                    rarity: "Illustration spéciale rare", illustrator: "miki kudo", language: .fr,
+                    imageURL: "https://assets.tcgdex.net/fr/sv/sv03.5/199/high.jpg", cardId: "sv03.5-199",
+                    rawEUR: 327.72, rawLowEUR: 198, avg7EUR: 356.27, avg30EUR: 321.26, psa9USD: 310, psa10USD: 1099.99, psaPopulation: 108741),
+        ScannedCard(name: "Scarhino", setName: "Règne Delta", setId: "me06", releaseDate: "2026-11-06", number: "001",
+                    rarity: "Commune", language: .fr, imageURL: "https://assets.tcgdex.net/fr/me/me06/001/high.jpg",
+                    cardId: "me06-001", rawEUR: 0.02, rawLowEUR: 0.02, avg7EUR: 0.03, avg30EUR: 0.03),
+        ScannedCard(name: "Tropius", setName: "Nuit Noire", setId: "me05", releaseDate: "2026-07-17", number: "001",
+                    language: .fr, imageURL: "https://assets.tcgdex.net/fr/me/me05/001/high.jpg", cardId: "me05-001", rawEUR: 0.05),
+    ]
+}

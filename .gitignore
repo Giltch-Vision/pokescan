@@ -1,0 +1,7 @@
+__pycache__/
+*.xcodeproj
+ios/PokeScan/Info.plist
+state/
+.venv/
+.claude/
+MON_CANAL_NTFY.txt
