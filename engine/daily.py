@@ -274,6 +274,9 @@ def main():
                     reasons=(w2 + why) or ["Profil proche des produits qui ont le mieux progressé par le passé"], risks=risk + risk2,
                     shops=shops(f"{c['name'].split(' - ')[0]} {'' if c['sealed'] else (c['num'] or '').split('/')[0]}".strip(), eur, low, c["sealed"]))
 
+    sets_en = {norm(x["name"]): x["id"] for x in tcgdex("en/sets") or []}
+    sets_fr = {x["id"]: x["name"] for x in tcgdex("fr/sets") or []}
+
     # Scellé : prix européen par correspondance exacte du nom avec Cardmarket
     out_sealed = []
     for i in np.argsort(-pred):
@@ -285,12 +288,13 @@ def main():
         p = guide.get(by_name.get(norm(c["name"])))
         if not p or not p.get("trend"):
             continue
-        out_sealed.append(signal(i, p["trend"], p.get("low"), p))
+        s = signal(i, p["trend"], p.get("low"), p)
+        s["setNameFr"] = sets_fr.get(sets_en.get(norm(s["setName"])))
+        out_sealed.append(s)
         if len(out_sealed) >= 40:
             break
 
     # Cartes : prix européen et nom français via TCGdex
-    sets_en = {norm(x["name"]): x["id"] for x in tcgdex("en/sets") or []}
     picks, per_set = [], defaultdict(int)
     for i in np.argsort(-pred):
         if sealed[i] or not ok[i] or len(picks) >= 150:

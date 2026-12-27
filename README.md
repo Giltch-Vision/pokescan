@@ -20,6 +20,7 @@ Crée une clé gratuite sur [PokeInvest](https://www.pokeinvest.io/data-api/free
 - `engine/features.py` : tendances de prix, repli depuis le plus haut, volatilité, âge du set, popularité du Pokémon, écart entre offre basse et cote.
 - `engine/backtest.py` : entraîne le modèle et le teste sur des dates qu'il n'a jamais vues. Résultats dans `engine/model.json`.
 - `engine/daily.py` : deux fois par jour, prix Cardmarket, discussions Elite Fourum, notes et notifications.
+- Résultat du test (11 dates de mai à octobre 2026, à 84 jours, achat au prix affiché, avant frais) : 20 meilleures cartes +12,5 % en médiane contre +2,6 % pour le marché ; 20 meilleurs scellés -1,2 % contre -1,8 %. Une seule période, marché américain : à prendre avec prudence.
 - Produits chinois : règle simple (ventes récentes, tendance, offre sous la cote), sans modèle.
 
 Les prix sources changent une fois par jour : ce n'est pas du temps réel à la seconde. Ces notes sont des statistiques, pas un conseil financier.

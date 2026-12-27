@@ -34,7 +34,9 @@ def main():
         fut = S[days[i + H]]
         good = eligible(X)
         ok = [n for n, k in enumerate(keys) if k in fut and good[n]]
-        y = np.array([np.log(fut[keys[n]][0] / S[d][keys[n]][0]) for n in ok])
+        # Prix d'achat réaliste : si l'offre la plus basse dépasse la cote, on paie l'offre.
+        buy = lambda q: max(q[0], q[1] or q[0])
+        y = np.array([np.log(fut[keys[n]][0] / buy(S[d][keys[n]])) for n in ok])
         rows.append((d, X[ok], np.clip(y, -1.5, 1.5)))
     print("dates", len(rows), rows[0][0], "->", rows[-1][0], "horizon", H * STEP, "j")
     n_test = max(6, len(rows) // 3)
@@ -58,11 +60,11 @@ def main():
                 m = X[:, 15] == mask
                 p, yy = f(X[m]), y[m]
                 best = np.argsort(-p)[:20]
-                ic.append(spearman(p, yy)); top.append(np.mean(np.expm1(yy[best])))
-                allm.append(np.mean(np.expm1(yy))); win.append(np.mean(yy[best] > 0))
-            res[f"{label}/{name}"] = dict(ic=round(np.mean(ic), 3), ic_pos=round(np.mean(np.array(ic) > 0), 2),
-                                          top20=round(100 * np.mean(top), 1), marche=round(100 * np.mean(allm), 1),
-                                          gagnants=round(100 * np.mean(win)))
+                ic.append(spearman(p, yy)); top.append(np.median(np.expm1(yy[best])))
+                allm.append(np.median(np.expm1(yy))); win.append(np.mean(yy[best] > np.log(1.1)))
+            res[f"{label}/{name}"] = dict(ic=round(float(np.mean(ic)), 3), pire_top=round(float(100 * min(top)), 1),
+                                          top20=round(float(100 * np.mean(top)), 1), marche=round(float(100 * np.mean(allm)), 1),
+                                          plus10=round(float(100 * np.mean(win))))
             print(f"{label:7s} {name:22s}", res[f"{label}/{name}"])
     if len(sys.argv) > 4:
         # Modèle final : réentraîné sur toutes les dates ; les chiffres affichés viennent du test ci-dessus.
@@ -71,9 +73,12 @@ def main():
         fin = Ridge(alpha=50).fit(sa.transform(XA), yA)
         c, b = res["cartes/ridge"], res["scellé/ridge"]
         fmt = lambda v: f"{v:+.1f} %".replace(".", ",")
-        txt = (f"Test sur {n_test} dates passées jamais vues par le modèle, à {H * STEP} jours, avant frais : "
-               f"cartes choisies {fmt(c['top20'])} (moyenne du marché {fmt(c['marche'])}), "
+        txt = (f"Test sur {n_test} dates passées jamais vues par le modèle, à {H * STEP} jours, achat au prix réellement affiché, avant frais : "
+               f"cartes choisies {fmt(c['top20'])} (médiane du marché {fmt(c['marche'])}), "
                f"scellé choisi {fmt(b['top20'])} (marché {fmt(b['marche'])}). Prix américains. Le passé ne garantit rien.")
+        if b["top20"] < 5:
+            txt = txt.replace(" Prix américains.", " Frais de vente et de port non déduits : sur 3 mois le scellé n'a pas été "
+                                                   "rentable, il se juge sur le long terme. Prix américains.")
         json.dump(dict(names=NAMES, mean=sa.mean_.round(6).tolist(), scale=sa.scale_.round(6).tolist(),
                        coef=fin.coef_.round(6).tolist(), intercept=float(fin.intercept_), horizonDays=H * STEP,
                        summary=txt, backtest=res, trainedUntil=str(rows[-1][0])),
