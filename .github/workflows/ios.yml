@@ -14,7 +14,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: brew install xcodegen && cd ios && xcodegen
       - name: Tests et captures d'écran
         working-directory: ios
@@ -36,7 +36,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: brew install xcodegen && cd ios && xcodegen
       - name: Compiler l'IPA non signé
         working-directory: ios

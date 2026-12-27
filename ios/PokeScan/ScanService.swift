@@ -130,9 +130,13 @@ final class ScanService {
                     card.avg30EUR = holo ? p.avg30Holo : p.avg30
                 }
                 card.productId = data.variants_detailed?.compactMap { $0.thirdParty?.tcgplayer }.first ?? card.productId
-                if card.releaseDate == nil, let set = data.set.id as String? {
-                    card.releaseDate = (try? await TCGdex.set(set, card.language))?.releaseDate
-                        ?? (try? await TCGdex.set(set, .en))?.releaseDate
+                if card.releaseDate == nil {
+                    let local = try? await TCGdex.set(data.set.id, card.language)
+                    card.releaseDate = local?.releaseDate
+                }
+                if card.releaseDate == nil {
+                    let english = try? await TCGdex.set(data.set.id, .en)
+                    card.releaseDate = english?.releaseDate
                 }
             }
         }
@@ -145,7 +149,10 @@ final class ScanService {
             card.rawUSD = p.ungraded?.median_usd ?? card.rawUSD
             card.psaPopulation = p.population?.psa_total ?? card.psaPopulation
         }
-        if card.rawEUR == nil || card.rawEUR == 0, let usd = card.rawUSD { card.rawEUR = usd * (await usdToEur()) }
+        if (card.rawEUR ?? 0) == 0, let usd = card.rawUSD {
+            let rate = await usdToEur()
+            card.rawEUR = usd * rate
+        }
         card.updatedAt = Date()
     }
 
