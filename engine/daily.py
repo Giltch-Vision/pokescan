@@ -421,7 +421,7 @@ def notify(state, feed, today):
         if not items:
             return
         body = "\n\n".join(f"{s['nameFr'] or s['name']} ({s['setNameFr'] or s['setName']})\n"
-                           f"{s['kind']} · cote {eur(s['priceEUR'])}" + (f" · dès {eur(s['lowEUR'])}" if s["lowEUR"] else "") +
+                           f"{s['kind']} · cote {eur(s['priceEUR'])}" + (f" · dès {eur(s['lowEUR'])}" if (s["lowEUR"] or 0) >= .55 * s["priceEUR"] else "") +
                            f" · score {s['score']}/100\n{s['reasons'][0]}" for s in items)
         r = requests.post("https://ntfy.sh/", timeout=30, json=dict(
             topic=topic, title=title, message=body, tags=[tag], click=items[0]["shops"][0]["url"],
