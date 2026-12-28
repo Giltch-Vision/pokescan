@@ -94,11 +94,12 @@ final class PokeScanTests: XCTestCase {
     }
 
     /// Dos simplifié : bord bleu, centre plus clair, `chips` éclats blancs et `corners` coins usés.
-    private func cardBack(chips: Int = 0, corners: Int = 0, border: UIColor = UIColor(red: 0.1, green: 0.14, blue: 0.33, alpha: 1)) -> UIImage {
+    private func cardBack(chips: Int = 0, corners: Int = 0, border: UIColor = UIColor(red: 0.1, green: 0.14, blue: 0.33, alpha: 1), ball: Bool = true) -> UIImage {
         let format = UIGraphicsImageRendererFormat(); format.scale = 1
         return UIGraphicsImageRenderer(size: CGSize(width: 500, height: 700), format: format).image { c in
             border.setFill(); c.fill(CGRect(x: 0, y: 0, width: 500, height: 700))
             UIColor(red: 0.45, green: 0.55, blue: 0.75, alpha: 1).setFill(); c.fill(CGRect(x: 22, y: 22, width: 456, height: 656))
+            if ball { UIColor(red: 0.85, green: 0.25, blue: 0.1, alpha: 1).setFill(); c.fill(CGRect(x: 150, y: 230, width: 210, height: 110)) }
             UIColor(white: 0.92, alpha: 1).setFill()
             for i in 0..<chips { c.fill(CGRect(x: i % 2 == 0 ? 0 : 490, y: 60 + CGFloat(i) * 25, width: 10, height: 14)) }
             for i in 0..<corners { c.cgContext.fillEllipse(in: CGRect(x: (i % 2 == 0 ? 0 : 500) - 24, y: (i < 2 ? 0 : 700) - 24, width: 48, height: 48)) }
@@ -126,8 +127,8 @@ final class PokeScanTests: XCTestCase {
             XCTAssertEqual(try grade(cardBack(chips: 14, corners: 2), bg).condition, .good)
         }
         XCTAssertEqual(WearAnalyzer.Report(wornEdge: 0, wornCorners: 0).condition, .nearMint)
-        XCTAssertThrowsError(try grade(cardBack(border: .white)))
-        XCTAssertThrowsError(try grade(cardBack(border: .yellow)))
+        XCTAssertThrowsError(try grade(cardBack(ball: false)), "un recto bleu n'est pas un dos")
+        XCTAssertThrowsError(try grade(cardBack(border: .yellow, ball: false)))
         XCTAssertThrowsError(try grade(cardBack(), .blue))
     }
 

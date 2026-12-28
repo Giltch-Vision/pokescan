@@ -3,7 +3,7 @@ import SwiftUI
 struct SignalsView: View {
     @State private var feed: SignalFeed?
     @State private var error: String?
-    @State private var tab = 0
+    @State private var tab = min(2, max(0, UserDefaults.standard.integer(forKey: "liste")))
 
     var body: some View {
         NavigationStack {

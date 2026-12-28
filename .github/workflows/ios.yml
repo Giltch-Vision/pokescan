@@ -29,6 +29,9 @@ jobs:
             xcrun simctl launch --terminate-running-process "$UDID" com.pokescan.app -demo -tab $t; sleep 12
             xcrun simctl io "$UDID" screenshot shots/$t.png
           done
+          shot() { n=$1; shift; xcrun simctl launch --terminate-running-process "$UDID" com.pokescan.app -demo "$@"; sleep 12; xcrun simctl io "$UDID" screenshot shots/$n.png; }
+          shot chine -tab alertes -liste 2
+          shot fiche-chinoise -fiche 3
           [ -z "${TESTS:-}" ]   # les captures sont prises même si un test échoue
       - uses: actions/upload-artifact@v4
         if: always()

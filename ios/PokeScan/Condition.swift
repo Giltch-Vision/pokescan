@@ -80,6 +80,7 @@ private struct BlueMap {
     }
     let w: Int, h: Int
     private var blue: [Bool]
+    private var red: [Bool]
 
     init?(_ image: CGImage) {
         w = image.width; h = image.height
@@ -96,6 +97,22 @@ private struct BlueMap {
             let r = Double(px[i * 4]), g = Double(px[i * 4 + 1]), b = Double(px[i * 4 + 2])
             return b > r * 1.25 && b > g * 1.03 && b > 28
         }
+        red = (0..<(w * h)).map { i in
+            let r = Double(px[i * 4]), g = Double(px[i * 4 + 1]), b = Double(px[i * 4 + 2])
+            return r > g * 1.5 && r > b * 1.4
+        }
+    }
+
+    /// Un recto bleu n'est pas un dos : on cherche la moitié rouge de la Poké Ball, à l'endroit ou à l'envers.
+    var hasPokeBall: Bool {
+        func share(_ x: ClosedRange<Double>, _ y: ClosedRange<Double>) -> Double {
+            var found = 0, all = 0
+            for j in Int(y.lowerBound * Double(h))..<Int(y.upperBound * Double(h)) {
+                for i in Int(x.lowerBound * Double(w))..<Int(x.upperBound * Double(w)) { all += 1; if red[j * w + i] { found += 1 } }
+            }
+            return Double(found) / Double(max(1, all))
+        }
+        return max(share(0.48...0.66, 0.36...0.44), share(0.34...0.52, 0.56...0.64)) > 0.5
     }
 
     func isBlue(_ x: Int, _ y: Int) -> Bool { x >= 0 && y >= 0 && x < w && y < h && blue[y * w + x] }
@@ -193,6 +210,7 @@ enum WearAnalyzer {
     /// On cherche le vrai bord de la carte, puis les endroits où le bleu commence trop loin de ce bord.
     static func measure(_ card: CGImage) throws -> Report {
         guard let map = BlueMap(card) else { throw AppError("Photo illisible.") }
+        guard map.hasPokeBall else { throw AppError("Dos de carte non reconnu. Photographie le dos, côté Poké Ball, à plat et sans reflet.") }
         let w = map.w, h = map.h
         let edges = try (0..<4).map { try map.edge($0, maxDepth: 40, skip: 40) }
         var worn = 0, total = 0

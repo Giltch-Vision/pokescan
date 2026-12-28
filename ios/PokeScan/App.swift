@@ -14,7 +14,12 @@ struct PokeScanApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            Group {
+                // "-demo -fiche 2" ouvre directement une fiche, pour les captures d'écran.
+                if CommandLine.arguments.contains("-fiche"), let c = store.cards.dropFirst(UserDefaults.standard.integer(forKey: "fiche")).first {
+                    NavigationStack { CardDetailView(card: c) }
+                } else { RootView() }
+            }
                 .environmentObject(store)
                 .tint(.red)
                 .task { store.usdToEur = await ScanService.shared.usdToEur() }
