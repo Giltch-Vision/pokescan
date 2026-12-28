@@ -37,7 +37,7 @@ struct SignalsView: View {
 
     private func row(_ s: Signal) -> some View {
         HStack(spacing: 12) {
-            CardImage(url: s.image).frame(width: 46)
+            CardImage(art: CardArt(url: s.image), name: s.displayName, symbol: s.isCard ? "photo" : "shippingbox").frame(width: 46)
             VStack(alignment: .leading, spacing: 2) {
                 Text(s.displayName).font(.headline).lineLimit(2)
                 Text("\(s.kind) · \(s.displaySet)").font(.caption).foregroundStyle(.secondary)
@@ -61,7 +61,10 @@ struct SignalDetailView: View {
     let signal: Signal
     var body: some View {
         List {
-            Section { CardImage(url: signal.image).frame(maxHeight: 280).frame(maxWidth: .infinity).listRowBackground(Color.clear) }
+            Section {
+                CardImage(art: CardArt(url: signal.image), name: signal.displayName, symbol: signal.isCard ? "photo" : "shippingbox", large: true)
+                    .frame(maxHeight: 280).frame(maxWidth: .infinity).listRowBackground(Color.clear)
+            } footer: { if let n = signal.imageNote { Text(n).frame(maxWidth: .infinity) } }
             Section("Prix") {
                 LabeledContent("Cote actuelle", value: Money.eur(signal.priceEUR))
                 if let v = signal.lowEUR { LabeledContent("Offre la plus basse", value: Money.eur(v)) }

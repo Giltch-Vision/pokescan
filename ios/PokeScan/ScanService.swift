@@ -11,6 +11,8 @@ struct Candidate: Identifiable, Hashable {
     var certain: Bool
     var match: PokeInvest.Match?
     var tcgdexId: String?
+
+    func art(_ language: CardLanguage) -> CardArt { CardArt(url: imageURL, cardId: tcgdexId, language: language) }
 }
 
 struct ScanResult {

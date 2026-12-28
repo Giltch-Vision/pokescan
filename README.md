@@ -13,6 +13,10 @@ Avec un compte Apple gratuit, l'app expire après 7 jours : refais l'étape 3 (o
 ## Recevoir les notifications
 Installe [ntfy](https://apps.apple.com/app/ntfy/id1625396347), touche **+** et abonne-toi au canal secret enregistré dans le secret GitHub `NTFY_TOPIC`. Quiconque connaît ce nom peut lire les alertes : ne le publie pas.
 
+## Images et état des cartes
+- Si une image manque dans la langue de la carte, l'app essaie la version anglaise ou japonaise (c'est indiqué sous l'image), puis la photo de ton scan. Les scellés chinois n'ont pas d'image : aucune source gratuite trouvée.
+- Sur la fiche d'une carte, choisis son état (échelle Cardmarket, de MT à PO) ou photographie le dos : l'app mesure le blanc sur les bords et les coins. C'est une estimation : elle ne voit ni les rayures, ni les plis, ni le recto.
+
 ## Prix PSA
 Crée une clé gratuite sur [PokeInvest](https://www.pokeinvest.io/data-api/free) et colle-la dans Réglages.
 
@@ -26,4 +30,4 @@ Crée une clé gratuite sur [PokeInvest](https://www.pokeinvest.io/data-api/free
 Les prix sources changent une fois par jour : ce n'est pas du temps réel à la seconde. Ces notes sont des statistiques, pas un conseil financier.
 
 ## Sources
-[TCGdex](https://tcgdex.dev), Cardmarket, [TCGCSV](https://tcgcsv.com), [PokeInvest](https://www.pokeinvest.io), [Elite Fourum](https://www.elitefourum.com), Frankfurter. Projet sans lien avec The Pokémon Company.
+[TCGdex](https://tcgdex.dev), Cardmarket, [TCGCSV](https://tcgcsv.com), [PokeInvest](https://www.pokeinvest.io), [Elite Fourum](https://www.elitefourum.com), Frankfurter, [PokeAPI](https://pokeapi.co) (noms chinois). Projet sans lien avec The Pokémon Company.

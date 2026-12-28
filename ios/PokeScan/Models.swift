@@ -44,6 +44,8 @@ struct ScannedCard: Codable, Identifiable, Hashable {
     var psa10Sales: Int?
     var psa9Sales: Int?
     var psaPopulation: Int?
+    var condition: CardCondition?
+    var conditionNote: String?        // renseigné seulement par l'analyse automatique
     var scannedAt = Date()
     var updatedAt = Date()
 
@@ -116,6 +118,7 @@ struct Signal: Codable, Identifiable, Hashable {
     var setNameFr: String?
     var kind: String
     var image: String?
+    var imageNote: String?
     var priceEUR: Double
     var lowEUR: Double?
     var score: Int
@@ -129,6 +132,7 @@ struct Signal: Codable, Identifiable, Hashable {
 
     var displayName: String { nameFr ?? name }
     var displaySet: String { setNameFr ?? setName }
+    var isCard: Bool { !["ETB", "UPC", "Display", "Bundle", "Blister", "Tin", "Booster", "Coffret", "Scellé"].contains(kind) }
 }
 
 struct ForumTopic: Codable, Identifiable, Hashable {

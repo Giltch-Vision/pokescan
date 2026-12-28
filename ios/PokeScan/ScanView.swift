@@ -6,6 +6,7 @@ struct ScanView: View {
     @State private var camera = false
     @State private var picked: PhotosPickerItem?
     @State private var photo: UIImage?
+    @State private var scanned: UIImage?
     @State private var result: ScanResult?
     @State private var language: CardLanguage = .fr
     @State private var busy = false
@@ -30,11 +31,11 @@ struct ScanView: View {
 
                 if busy { Section { HStack { ProgressView(); Text("Recherche…").padding(.leading, 8) } } }
                 if let message { Section { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) } }
-                if let added {
+                if let added = added.flatMap({ a in store.cards.first { $0.id == a.id } }) {
                     Section("Ajoutée à l'annuaire") {
                         NavigationLink { CardDetailView(card: added) } label: {
-                            HStack { CardImage(url: added.imageURL).frame(width: 56)
-                                VStack(alignment: .leading) { Text(added.name).font(.headline); Text(added.setName).foregroundStyle(.secondary); Text(Money.eur(added.rawEUR)).bold() } }
+                            HStack { CardImage(art: store.art(added), name: added.name).frame(width: 56)
+                                VStack(alignment: .leading) { Text(added.name).font(.headline); Text(added.setName).foregroundStyle(.secondary); Text(Money.eur(added.rawEUR)).bold(); Text("Touche pour noter son état").font(.caption).foregroundStyle(.secondary) } }
                         }
                     }
                 }
@@ -43,7 +44,7 @@ struct ScanView: View {
                         ForEach(result.candidates) { c in
                             Button { Task { await choose(c) } } label: {
                                 HStack(spacing: 12) {
-                                    CardImage(url: c.imageURL).frame(width: 56)
+                                    CardImage(art: c.art(language), name: c.name).frame(width: 56)
                                     VStack(alignment: .leading) {
                                         Text(c.name).font(.headline)
                                         Text("\(c.setName)\(c.number.map { " · n° \($0)" } ?? "")").font(.caption).foregroundStyle(.secondary)
@@ -77,6 +78,7 @@ struct ScanView: View {
             language = r.language
             message = r.notice
             result = r
+            scanned = image
         } catch { message = error.localizedDescription }
         busy = false
         photo = nil
@@ -98,6 +100,10 @@ struct ScanView: View {
         message = nil
         do {
             let card = try await ScanService.shared.resolve(c, language)
+            if let scanned {
+                let crop = await CardCrop.straighten(scanned)
+                store.savePhoto(crop ?? scanned.prepared(maxSide: 900), for: card)
+            }
             store.add(card)
             added = card
             result = nil
@@ -105,7 +111,7 @@ struct ScanView: View {
         busy = false
     }
 
-    private func begin() { busy = true; message = nil; result = nil; added = nil }
+    private func begin() { busy = true; message = nil; result = nil; added = nil; scanned = nil }
 }
 
 struct CameraPicker: UIViewControllerRepresentable {

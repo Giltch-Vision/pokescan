@@ -1,20 +1,5 @@
+import PhotosUI
 import SwiftUI
-
-struct CardImage: View {
-    let url: String?
-    var body: some View {
-        AsyncImage(url: url.flatMap(URL.init)) { phase in
-            switch phase {
-            case .success(let image): image.resizable().scaledToFit()
-            case .failure: placeholder.overlay(Image(systemName: "photo").foregroundStyle(.secondary))
-            default: placeholder
-            }
-        }
-        .aspectRatio(0.716, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 6))
-    }
-    private var placeholder: some View { RoundedRectangle(cornerRadius: 6).fill(.quaternary) }
-}
 
 struct DirectoryView: View {
     @EnvironmentObject private var store: CardStore
@@ -71,13 +56,16 @@ struct DirectoryView: View {
         ForEach(cards) { c in
             NavigationLink(value: c) {
                 HStack(spacing: 12) {
-                    CardImage(url: c.imageURL).frame(width: 46)
+                    CardImage(art: store.art(c), name: c.name).frame(width: 46)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(c.name).font(.headline)
                         Text("\(c.language.flag) \(c.number.map { "n° \($0)" } ?? "") \(c.rarity ?? "")").font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Text(Money.eur(c.rawEUR)).monospacedDigit()
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(Money.eur(c.rawEUR)).monospacedDigit()
+                        if let e = c.condition { Text(e.rawValue).font(.caption.bold()).foregroundStyle(e.isGradable ? .green : .orange) }
+                    }
                 }
             }
             .swipeActions { Button("Supprimer", role: .destructive) { store.remove(c) } }
@@ -89,12 +77,17 @@ struct CardDetailView: View {
     @EnvironmentObject private var store: CardStore
     @State var card: ScannedCard
     @State private var loading = false
+    @State private var camera = false
+    @State private var picked: PhotosPickerItem?
+    @State private var back: UIImage?
+    @State private var analysing = false
+    @State private var problem: String?
 
     private func usd(_ v: Double?) -> String { Money.eur(v.map { $0 * store.usdToEur }) }
 
     var body: some View {
         List {
-            Section { CardImage(url: card.imageURL).frame(maxHeight: 340).frame(maxWidth: .infinity).listRowBackground(Color.clear) }
+            Section { CardImage(art: store.art(card), name: card.name, large: true).frame(maxHeight: 360).frame(maxWidth: .infinity).listRowBackground(Color.clear) }
             Section("Prix") {
                 price("Sans PSA", Money.eur(card.rawEUR), card.rawLowEUR.map { "dès \(Money.eur($0)) sur Cardmarket" })
                 price("PSA 9", usd(card.psa9USD), card.psa9Sales.map { "\($0) ventes" })
@@ -105,6 +98,7 @@ struct CardDetailView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
+            conditionSection
             Section("Identification") {
                 LabeledContent("Nom", value: card.name)
                 LabeledContent("Set", value: card.setName)
@@ -134,6 +128,57 @@ struct CardDetailView: View {
             }.disabled(loading)
         }
         .refreshable { await refresh() }
+        .fullScreenCover(isPresented: $camera) { CameraPicker { back = $0 }.ignoresSafeArea() }
+        .onChange(of: picked) { _, item in
+            guard let item else { return }
+            Task {
+                if let d = try? await item.loadTransferable(type: Data.self), let i = UIImage(data: d) { back = i }
+                else { problem = "Impossible de lire cette photo." }
+                picked = nil
+            }
+        }
+        .onChange(of: back) { _, photo in if let photo { Task { await analyse(photo) } } }
+    }
+
+    private var conditionSection: some View {
+        Section {
+            Picker("État", selection: Binding(get: { card.condition }, set: { setCondition($0, note: nil) })) {
+                Text("Non renseigné").tag(CardCondition?.none)
+                ForEach(CardCondition.allCases) { Text("\($0.rawValue) · \($0.label)").tag(CardCondition?.some($0)) }
+            }
+            if let c = card.condition {
+                Text(card.conditionNote.map { "Analyse du dos : \($0)" } ?? c.help).font(.caption).foregroundStyle(.secondary)
+                if !c.isGradable {
+                    Label("Dans cet état, une note PSA 9 ou 10 est peu probable et la carte vaut en général moins que la cote.", systemImage: "info.circle")
+                        .font(.caption).foregroundStyle(.orange)
+                }
+            }
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button { camera = true } label: { Label("Analyser : photographier le dos", systemImage: "camera") }.disabled(analysing)
+            }
+            PhotosPicker(selection: $picked, matching: .images) { Label("Analyser une photo du dos", systemImage: "photo") }.disabled(analysing)
+            if analysing { HStack { ProgressView(); Text("Analyse…").padding(.leading, 8) } }
+            if let problem { Label(problem, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.orange) }
+        } header: { Text("État de la carte") } footer: {
+            Text("L'analyse mesure le blanc sur les bords et les coins du dos, sur ton téléphone. Pose la carte sans pochette sur un fond sombre. Elle ne voit ni les rayures, ni les plis, ni le recto : vérifie et corrige à la main.")
+        }
+    }
+
+    private func setCondition(_ c: CardCondition?, note: String?) {
+        card.condition = c
+        card.conditionNote = note
+        store.update(card)
+    }
+
+    private func analyse(_ photo: UIImage) async {
+        analysing = true
+        problem = nil
+        do {
+            let r = try await WearAnalyzer.analyse(photo)
+            setCondition(r.condition, note: r.summary)
+        } catch { problem = error.localizedDescription }
+        analysing = false
+        back = nil
     }
 
     private func price(_ label: String, _ value: String, _ detail: String?) -> some View {
@@ -151,6 +196,9 @@ struct CardDetailView: View {
         loading = true
         var c = card
         await ScanService.shared.refresh(&c)
+        // L'état a pu être changé pendant le chargement des prix.
+        c.condition = card.condition
+        c.conditionNote = card.conditionNote
         card = c
         store.update(c)
         loading = false

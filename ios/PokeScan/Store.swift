@@ -19,11 +19,28 @@ final class CardStore: ObservableObject {
     }
 
     func add(_ card: ScannedCard) { cards.append(card); save() }
-    func remove(_ card: ScannedCard) { cards.removeAll { $0.id == card.id }; save() }
+    func remove(_ card: ScannedCard) {
+        cards.removeAll { $0.id == card.id }
+        try? FileManager.default.removeItem(at: photoFile(card))
+        save()
+    }
     func update(_ card: ScannedCard) {
         guard let i = cards.firstIndex(where: { $0.id == card.id }) else { return }
         cards[i] = card
         save()
+    }
+
+    // Photo du scan : visuel de secours quand aucune base n'a d'image.
+    private func photoFile(_ card: ScannedCard) -> URL { file.deletingLastPathComponent().appending(path: "photos/\(card.id.uuidString).jpg") }
+    func savePhoto(_ image: UIImage, for card: ScannedCard) {
+        let f = photoFile(card)
+        try? FileManager.default.createDirectory(at: f.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? image.jpegData(compressionQuality: 0.8)?.write(to: f)
+    }
+    func art(_ card: ScannedCard) -> CardArt {
+        let f = photoFile(card)
+        return CardArt(url: card.imageURL, cardId: card.cardId, productId: card.productId, language: card.language,
+                       photo: FileManager.default.fileExists(atPath: f.path) ? f : nil)
     }
 
     var totalEUR: Double { cards.compactMap(\.rawEUR).reduce(0, +) }

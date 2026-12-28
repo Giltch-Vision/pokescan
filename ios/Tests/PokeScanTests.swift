@@ -52,6 +52,96 @@ final class PokeScanTests: XCTestCase {
         XCTAssertEqual(CardStore(file: f).cards.map(\.name), ["Pikachu"])
     }
 
+    // MARK: Images
+
+    func testImageFallbacks() {
+        let fr = ImageLoader.direct(CardArt(url: "https://assets.tcgdex.net/fr/me/me05/001/high.jpg", productId: 42), small: true).map(\.url)
+        XCTAssertEqual(fr, ["https://assets.tcgdex.net/fr/me/me05/001/low.jpg", "https://assets.tcgdex.net/fr/me/me05/001/high.jpg",
+                            "https://assets.tcgdex.net/en/me/me05/001/high.jpg", "https://tcgplayer-cdn.tcgplayer.com/product/42_in_1000x1000.jpg"])
+        XCTAssertEqual(ImageLoader.direct(CardArt(url: "https://x/1600.jpg", language: .zh), small: true).map(\.url), ["https://x/240.jpg", "https://x/1600.jpg"])
+        XCTAssertTrue(ImageLoader.direct(CardArt(), small: false).isEmpty)
+    }
+
+    func testChineseSpecies() {
+        XCTAssertEqual(Species.number(in: "伽勒爾 小火馬"), 77); XCTAssertEqual(Species.number(in: "皮卡丘V"), 25)
+        XCTAssertNil(Species.number(in: "等級球"))
+    }
+
+    func testLiveImagesWithoutOfficialPicture() async {
+        // Japon (même numéro), anglais (même illustrateur), TCGplayer, pokemontcg.io
+        for (id, lang, note) in [("S9-033", CardLanguage.zh, ImageLoader.japanese), ("SC1D-023", .zh, ImageLoader.english), ("mep-053", .fr, ImageLoader.english), ("sm7.5-23", .fr, ImageLoader.english)] {
+            let l = await ImageLoader.shared.load(CardArt(cardId: id, language: lang), pixels: 300)
+            XCTAssertNotNil(l, id); XCTAssertEqual(l?.note, note, id)
+        }
+    }
+
+    func testMissingImageUsesPhotoNotCardBack() async throws {
+        // Ce site répond 404 avec l'image d'un dos de carte : elle ne doit pas être affichée.
+        let bad = "https://images.pokemontcg.io/me5/1_hires.png"
+        let none = await ImageLoader.shared.load(CardArt(url: bad), pixels: 300)
+        XCTAssertNil(none)
+        let f = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).jpg")
+        try XCTUnwrap(cardBack().jpegData(compressionQuality: 0.9)).write(to: f)
+        let l = await ImageLoader.shared.load(CardArt(url: bad, photo: f), pixels: 300)
+        XCTAssertEqual(l?.note, "Ta photo")
+    }
+
+    // MARK: État
+
+    func testOldDirectoryStillOpens() throws {
+        let old = #"[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","name":"Pikachu","setName":"Base","language":"fr","scannedAt":0,"updatedAt":0}]"#
+        XCTAssertNil(try JSONDecoder().decode([ScannedCard].self, from: Data(old.utf8))[0].condition)
+    }
+
+    /// Dos simplifié : bord bleu, centre plus clair, `chips` éclats blancs et `corners` coins usés.
+    private func cardBack(chips: Int = 0, corners: Int = 0, border: UIColor = UIColor(red: 0.1, green: 0.14, blue: 0.33, alpha: 1)) -> UIImage {
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: 500, height: 700), format: format).image { c in
+            border.setFill(); c.fill(CGRect(x: 0, y: 0, width: 500, height: 700))
+            UIColor(red: 0.45, green: 0.55, blue: 0.75, alpha: 1).setFill(); c.fill(CGRect(x: 22, y: 22, width: 456, height: 656))
+            UIColor(white: 0.92, alpha: 1).setFill()
+            for i in 0..<chips { c.fill(CGRect(x: i % 2 == 0 ? 0 : 490, y: 60 + CGFloat(i) * 25, width: 10, height: 14)) }
+            for i in 0..<corners { c.cgContext.fillEllipse(in: CGRect(x: (i % 2 == 0 ? 0 : 500) - 24, y: (i < 2 ? 0 : 700) - 24, width: 48, height: 48)) }
+        }
+    }
+
+    func testWearGrowsWithDamage() throws {
+        func grade(_ i: UIImage) throws -> WearAnalyzer.Report { try WearAnalyzer.measure(XCTUnwrap(i.cgImage)) }
+        XCTAssertEqual(try grade(cardBack()), WearAnalyzer.Report(wornEdge: 0, wornCorners: 0))
+        XCTAssertEqual(try grade(cardBack()).condition, .nearMint)
+        XCTAssertEqual(try grade(cardBack(chips: 4)).condition, .excellent)
+        XCTAssertEqual(try grade(cardBack(corners: 4)).wornCorners, 4)
+        XCTAssertEqual(try grade(cardBack(chips: 14, corners: 2)).condition, .good)
+        XCTAssertThrowsError(try grade(cardBack(border: .white)))
+        XCTAssertThrowsError(try grade(cardBack(border: .yellow)))
+    }
+
+    func testWearOnTiltedPhoto() async throws {
+        func photo(_ card: UIImage) -> UIImage {
+            let format = UIGraphicsImageRendererFormat(); format.scale = 1
+            return UIGraphicsImageRenderer(size: CGSize(width: 900, height: 1200), format: format).image { c in
+                UIColor(white: 0.45, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 900, height: 1200))
+                c.cgContext.translateBy(x: 450, y: 600); c.cgContext.rotate(by: 0.07)
+                card.draw(in: CGRect(x: -325, y: -455, width: 650, height: 910))
+            }
+        }
+        let clean = try await WearAnalyzer.analyse(photo(cardBack()))
+        XCTAssertEqual(clean.condition, .nearMint, "\(clean)")
+        let used = try await WearAnalyzer.analyse(photo(cardBack(chips: 14)))
+        XCTAssertGreaterThan(used.wornEdge, clean.wornEdge + 0.03, "\(used)")
+    }
+
+    @MainActor func testPhotoDeletedWithCard() {
+        let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let s = CardStore(file: dir.appending(path: "a.json")), c = ScannedCard(name: "Pikachu", setName: "Base", language: .zh)
+        s.add(c); s.savePhoto(cardBack(), for: c)
+        let photo = s.art(c).photo
+        XCTAssertNotNil(photo)
+        s.remove(c)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: photo?.path ?? ""))
+    }
+
     // Tests en direct : vérifient que les services répondent encore au bon format.
     @MainActor func testLiveResolveFrenchCard() async throws {
         let m = PokeInvest.Match(id: "pi_45353", name: "Charizard ex #199", set: "Scarlet & Violet 151", image: "https://images.pokemontcg.io/sv3pt5/199_hires.png")

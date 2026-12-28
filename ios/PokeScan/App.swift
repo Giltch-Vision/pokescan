@@ -44,6 +44,10 @@ enum Demo {
                     rarity: "Commune", language: .fr, imageURL: "https://assets.tcgdex.net/fr/me/me06/001/high.jpg",
                     cardId: "me06-001", rawEUR: 0.02, rawLowEUR: 0.02, avg7EUR: 0.03, avg30EUR: 0.03),
         ScannedCard(name: "Tropius", setName: "Nuit Noire", setId: "me05", releaseDate: "2026-07-17", number: "001",
-                    language: .fr, imageURL: "https://assets.tcgdex.net/fr/me/me05/001/high.jpg", cardId: "me05-001", rawEUR: 0.05),
+                    language: .fr, imageURL: "https://assets.tcgdex.net/fr/me/me05/001/high.jpg", cardId: "me05-001", rawEUR: 0.05, condition: .nearMint),
+        // Cartes sans image dans leur langue : vérifient les secours.
+        ScannedCard(name: "凍原熊", setName: "星星誕生", setId: "S9", releaseDate: "2022-01-14", number: "033", language: .zh, cardId: "S9-033", rawEUR: 1, condition: .good),
+        ScannedCard(name: "爆焰龜獸", setName: "劍&盾", setId: "SC1D", releaseDate: "2019-12-06", number: "023", language: .zh, cardId: "SC1D-023", rawEUR: 1),
+        ScannedCard(name: "Promo", setName: "MEP Black Star Promos", setId: "mep", releaseDate: "2025-09-26", number: "053", language: .fr, cardId: "mep-053", rawEUR: 1),
     ]
 }

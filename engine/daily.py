@@ -17,7 +17,7 @@ import time
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 import numpy as np
 import requests
@@ -360,6 +360,26 @@ def box_history(state, boxes, guide, today):
     return h
 
 
+def same_card_image(name):
+    """Aucune base gratuite n'a les visuels chinois : on prend la carte anglaise qui a les mêmes attaques."""
+    m = re.match(r"(.+?) \[(.+)\]", name)
+    if not m:
+        return None
+    wanted = {norm(a) for a in m[2].split("|")}
+    best = None
+    for c in tcgdex(f"en/cards?name={quote(m[1])}") or []:
+        # L'identifiant d'un set Pocket (jeu mobile) commence par A, B ou P-A.
+        if not c.get("image") or re.match(r"(P-)?[AB]\d?[a-z]?-", c["id"]):
+            continue
+        d = tcgdex(f"en/cards/{c['id']}") or {}
+        found = {norm(x.get("name") or "") for x in (d.get("attacks") or []) + (d.get("abilities") or [])}
+        if wanted <= found:
+            return c["image"] + "/high.jpg"
+        if best is None and wanted & found:
+            best = c["image"] + "/high.jpg"
+    return best
+
+
 def chinese(boxes, singles, guide, hist, today):
     """Exclusivités chinoises : pas assez d'historique pour le modèle, règle simple sur Cardmarket."""
     ex = {}
@@ -400,7 +420,9 @@ def chinese(boxes, singles, guide, hist, today):
     for group in (boxes_out, cards_out):      # moitié scellé, moitié cartes
         for score, b, k, set_name, p, w, m, why, risk in sorted(group, key=lambda x: -x[0])[:10]:
             q = re.sub(r" \[.*", "", b["name"])
-            out.append(dict(id=f"cm{b['idProduct']}", name=q, nameFr=None, setName=set_name, setNameFr=None, kind=k, image=None,
+            image = same_card_image(b["name"]) if k == "Carte" else None
+            out.append(dict(id=f"cm{b['idProduct']}", name=q, nameFr=None, setName=set_name, setNameFr=None, kind=k, image=image,
+                            imageNote="Image de la version anglaise : l'illustration chinoise peut être différente" if image else None,
                             priceEUR=p["trend"], lowEUR=p["low"], score=int(np.clip(score, 0, 100)), expected=None, change7=w, change30=m,
                             change90=change(p["trend"], past(b["idProduct"], 90)), reasons=why, risks=risk + risks,
                             shops=shops(q if k != "Carte" else f"{q} {set_name}", p["trend"], p["low"], k != "Carte", chinese=True)))
