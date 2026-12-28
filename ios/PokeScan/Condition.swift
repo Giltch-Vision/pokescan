@@ -52,17 +52,91 @@ enum CardCrop {
             let middle = CGPoint(x: corners.map(\.x).reduce(0, +) / 4, y: corners.map(\.y).reduce(0, +) / 4)
             let zoom = 1 + 2 * margin
             let p = { (c: CGPoint) in CGPoint(x: (middle.x + (c.x - middle.x) * zoom) * w, y: (middle.y + (c.y - middle.y) * zoom) * h) }
-            let f = CIFilter.perspectiveCorrection()
-            f.inputImage = CIImage(cgImage: cg)
-            f.topLeft = p(r.topLeft); f.topRight = p(r.topRight); f.bottomLeft = p(r.bottomLeft); f.bottomRight = p(r.bottomRight)
-            guard var out = f.outputImage else { return nil }
-            if out.extent.width > out.extent.height { out = out.oriented(.right) }
-            guard let flat = CIContext().createCGImage(out, from: out.extent) else { return nil }
-            let format = UIGraphicsImageRendererFormat()
-            format.scale = 1
-            let size = CGSize(width: width, height: height)
-            return UIGraphicsImageRenderer(size: size, format: format).image { _ in UIImage(cgImage: flat).draw(in: CGRect(origin: .zero, size: size)) }
+            return flatten(cg, p(r.topLeft), p(r.topRight), p(r.bottomLeft), p(r.bottomRight), width, height)
         }.value
+    }
+
+    /// Redresse la zone délimitée par 4 coins (origine en bas à gauche).
+    static func flatten(_ cg: CGImage, _ tl: CGPoint, _ tr: CGPoint, _ bl: CGPoint, _ br: CGPoint, _ width: Int, _ height: Int) -> UIImage? {
+        let f = CIFilter.perspectiveCorrection()
+        f.inputImage = CIImage(cgImage: cg)
+        f.topLeft = tl; f.topRight = tr; f.bottomLeft = bl; f.bottomRight = br
+        guard var out = f.outputImage else { return nil }
+        if out.extent.width > out.extent.height { out = out.oriented(.right) }
+        guard let flat = CIContext().createCGImage(out, from: out.extent) else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let size = CGSize(width: width, height: height)
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in UIImage(cgImage: flat).draw(in: CGRect(origin: .zero, size: size)) }
+    }
+}
+
+/// Pixels bleus d'un dos de carte, et position de ses 4 bords.
+private struct BlueMap {
+    struct Edge {
+        var slope: Double, start: Double
+        var positions: [Int], first: [Int]
+        func depth(_ t: Double) -> Double { slope * t + start }
+    }
+    let w: Int, h: Int
+    private var blue: [Bool]
+
+    init?(_ image: CGImage) {
+        w = image.width; h = image.height
+        let w = self.w, h = self.h
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        let drawn = px.withUnsafeMutableBytes { b -> Bool in
+            guard let c = CGContext(data: b.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                    space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            c.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+            return true
+        }
+        guard drawn else { return nil }
+        blue = (0..<(w * h)).map { i in
+            let r = Double(px[i * 4]), g = Double(px[i * 4 + 1]), b = Double(px[i * 4 + 2])
+            return b > r * 1.25 && b > g * 1.03 && b > 28
+        }
+    }
+
+    func isBlue(_ x: Int, _ y: Int) -> Bool { x >= 0 && y >= 0 && x < w && y < h && blue[y * w + x] }
+
+    /// Côtés : 0 haut, 1 bas, 2 gauche, 3 droite. d = profondeur, t = position le long du côté.
+    private func at(_ side: Int, _ d: Int, _ t: Int) -> Bool {
+        switch side {
+        case 0: return isBlue(t, d)
+        case 1: return isBlue(t, h - 1 - d)
+        case 2: return isBlue(d, t)
+        default: return isBlue(w - 1 - d, t)
+        }
+    }
+
+    /// Le bord est une droite, calculée sur 9 tronçons sans se laisser tromper par l'usure.
+    func edge(_ side: Int, maxDepth: Int, skip: Int) throws -> Edge {
+        let ts = Array(skip..<((side < 2 ? w : h) - skip))
+        // Profondeur où le bleu commence (deux pixels sur trois, pour ignorer le bruit).
+        let first = ts.map { t in (0..<maxDepth).first { d in (0..<3).filter { at(side, d + $0, t) }.count >= 2 } ?? 999 }
+        guard first.filter({ $0 >= 999 }).count * 2 < ts.count else {
+            throw AppError("Bord bleu du dos non reconnu. Photographie le dos de la carte, avec plus de lumière.")
+        }
+        var xs: [Double] = [], ys: [Double] = []
+        for k in 0..<9 {
+            let a = ts.count * k / 9, b = ts.count * (k + 1) / 9
+            xs.append(Double(ts[a] + ts[b - 1]) / 2)
+            ys.append(Double(first[a..<b].sorted()[(b - a) / 4]))
+        }
+        var slopes: [Double] = []
+        for i in 0..<9 { for j in (i + 1)..<9 { slopes.append((ys[j] - ys[i]) / (xs[j] - xs[i])) } }
+        let slope = median(slopes)
+        let e = Edge(slope: slope, start: median((0..<9).map { ys[$0] - slope * xs[$0] }), positions: ts, first: first)
+        guard min(e.depth(Double(ts[0])), e.depth(Double(ts[ts.count - 1]))) >= 1 else {
+            throw AppError("Bord de la carte mal détecté. Laisse un peu d'espace autour et évite un fond bleu ou violet.")
+        }
+        return e
+    }
+
+    private func median(_ v: [Double]) -> Double {
+        let s = v.sorted()
+        return s.count % 2 == 1 ? s[s.count / 2] : (s[s.count / 2 - 1] + s[s.count / 2]) / 2
     }
 }
 
@@ -87,73 +161,49 @@ enum WearAnalyzer {
     }
 
     static func analyse(_ photo: UIImage) async throws -> Report {
-        guard let card = await CardCrop.straighten(photo, margin: 0.02), let cg = card.cgImage else {
+        // On prend large, car le contour détecté peut être décalé (cadre intérieur, ombre).
+        guard let wide = await CardCrop.straighten(photo, margin: 0.08, width: 1000, height: 1400)?.cgImage else {
             throw AppError("Contour de la carte introuvable. Pose-la bien à plat sur un fond uni, ni bleu ni violet.")
         }
-        return try measure(cg)
+        return try await Task.detached(priority: .userInitiated) { try measure(refine(wide)) }.value
+    }
+
+    /// Retrouve les 4 bords exacts de la carte, puis la redresse une seconde fois avec 2 % de fond autour.
+    static func refine(_ image: CGImage) throws -> CGImage {
+        guard let map = BlueMap(image) else { throw AppError("Photo illisible.") }
+        let edges = try (0..<4).map { try map.edge($0, maxDepth: 150, skip: 150) }
+        let w = Double(map.w), h = Double(map.h)
+        func corner(_ bottom: Bool, _ right: Bool) -> CGPoint {
+            var x = 0.0, y = 0.0
+            for _ in 0..<6 {
+                let d = edges[bottom ? 1 : 0].depth(x), a = edges[right ? 3 : 2].depth(y)
+                y = bottom ? h - 1 - d : d
+                x = right ? w - 1 - a : a
+            }
+            return CGPoint(x: x, y: h - y)
+        }
+        let c = [corner(false, false), corner(false, true), corner(true, false), corner(true, true)]
+        let mx = c.map(\.x).reduce(0, +) / 4, my = c.map(\.y).reduce(0, +) / 4
+        let q = c.map { CGPoint(x: mx + ($0.x - mx) * 1.04, y: my + ($0.y - my) * 1.04) }
+        guard let out = CardCrop.flatten(image, q[0], q[1], q[2], q[3], 500, 700)?.cgImage else { throw AppError("Photo illisible.") }
+        return out
     }
 
     /// `card` : dos de la carte redressé, avec un peu de fond autour.
     /// On cherche le vrai bord de la carte, puis les endroits où le bleu commence trop loin de ce bord.
     static func measure(_ card: CGImage) throws -> Report {
-        let w = 500, h = 700
-        var px = [UInt8](repeating: 0, count: w * h * 4)
-        let drawn = px.withUnsafeMutableBytes { b -> Bool in
-            guard let c = CGContext(data: b.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
-                                    space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
-            c.draw(card, in: CGRect(x: 0, y: 0, width: w, height: h))
-            return true
-        }
-        guard drawn else { throw AppError("Photo illisible.") }
-
-        func isBlue(_ x: Int, _ y: Int) -> Bool {
-            guard x >= 0, y >= 0, x < w, y < h else { return false }
-            let i = (y * w + x) * 4
-            let r = Double(px[i]), g = Double(px[i + 1]), b = Double(px[i + 2])
-            return b > r * 1.25 && b > g * 1.03 && b > 28
-        }
-        // Côtés : 0 haut, 1 bas, 2 gauche, 3 droite. d = profondeur, t = position le long du côté.
-        func at(_ side: Int, _ d: Int, _ t: Int) -> Bool {
-            switch side {
-            case 0: return isBlue(t, d)
-            case 1: return isBlue(t, h - 1 - d)
-            case 2: return isBlue(d, t)
-            default: return isBlue(w - 1 - d, t)
-            }
-        }
-
-        var edges: [(slope: Double, start: Double)] = [], worn = 0, total = 0
-        for side in 0..<4 {
-            let n = side < 2 ? w : h
-            let ts = Array(40..<(n - 40))
-            // Profondeur où le bleu commence (deux pixels sur trois, pour ignorer le bruit).
-            let first = ts.map { t in (0..<40).first { d in (0..<3).filter { at(side, d + $0, t) }.count >= 2 } ?? 99 }
-            guard first.filter({ $0 >= 99 }).count * 2 < ts.count else {
-                throw AppError("Bord bleu du dos non reconnu. Photographie le dos de la carte, avec plus de lumière.")
-            }
-            // Le bord de la carte est une droite, calculée sur 9 tronçons sans se laisser tromper par l'usure.
-            var xs: [Double] = [], ys: [Double] = []
-            for k in 0..<9 {
-                let a = ts.count * k / 9, b = ts.count * (k + 1) / 9
-                xs.append(Double(ts[a] + ts[b - 1]) / 2)
-                ys.append(Double(first[a..<b].sorted()[(b - a) / 4]))
-            }
-            var slopes: [Double] = []
-            for i in 0..<9 { for j in (i + 1)..<9 { slopes.append((ys[j] - ys[i]) / (xs[j] - xs[i])) } }
-            let slope = median(slopes)
-            let start = median((0..<9).map { ys[$0] - slope * xs[$0] })
-            let ends = [Double(ts[0]), Double(ts[ts.count - 1])].map { slope * $0 + start }
-            guard ends.min()! >= 1 else {
-                throw AppError("Bord de la carte mal détecté. Laisse un peu d'espace autour et évite un fond bleu ou violet.")
-            }
-            guard ends.max()! <= 28 else { throw AppError("Bord de la carte mal détecté. Reprends la photo bien à plat, juste au-dessus.") }
-            edges.append((slope, start))
-            for (t, f) in zip(ts, first) {
-                let late = Double(f) - (slope * Double(t) + start)
+        guard let map = BlueMap(card) else { throw AppError("Photo illisible.") }
+        let w = map.w, h = map.h
+        let edges = try (0..<4).map { try map.edge($0, maxDepth: 40, skip: 40) }
+        var worn = 0, total = 0
+        for e in edges {
+            guard max(e.depth(0), e.depth(Double(h))) <= 34 else { throw AppError("Bord de la carte mal détecté. Reprends la photo bien à plat, juste au-dessus.") }
+            for (t, f) in zip(e.positions, e.first) {
+                let late = Double(f) - e.depth(Double(t))
                 // Au-delà de 16 pixels, c'est un reflet et non de l'usure.
                 if late >= 3 && late < 16 { worn += 1 }
             }
-            total += ts.count
+            total += e.positions.count
         }
 
         var corners = 0
@@ -169,7 +219,7 @@ enum WearAnalyzer {
                     let first = (0..<30).first { i in
                         let rr = r + 4 - Double(i)
                         let x = Int((cx - rr * cos(angle)).rounded()), y = Int((cy - rr * sin(angle)).rounded())
-                        return isBlue(right ? w - 1 - x : x, bottom ? h - 1 - y : y)
+                        return map.isBlue(right ? w - 1 - x : x, bottom ? h - 1 - y : y)
                     } ?? 99
                     if first >= 8 { bad += 1 }
                 }
@@ -177,10 +227,5 @@ enum WearAnalyzer {
             }
         }
         return Report(wornEdge: Double(worn) / Double(total), wornCorners: corners)
-    }
-
-    private static func median(_ v: [Double]) -> Double {
-        let s = v.sorted()
-        return s.count % 2 == 1 ? s[s.count / 2] : (s[s.count / 2 - 1] + s[s.count / 2]) / 2
     }
 }

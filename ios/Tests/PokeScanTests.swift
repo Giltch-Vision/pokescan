@@ -136,10 +136,10 @@ final class PokeScanTests: XCTestCase {
             func analyse(_ i: UIImage) async throws -> WearAnalyzer.Report {
                 try await WearAnalyzer.analyse(photo(i, on: bg, size: CGSize(width: 900, height: 1200), card: CGSize(width: 650, height: 910), angle: 0.07))
             }
-            let clean = try await analyse(cardBack())
-            XCTAssertEqual(clean.condition, .nearMint, "\(bg) \(clean)")
-            let used = try await analyse(cardBack(chips: 14, corners: 2))
-            XCTAssertEqual(used.condition, .good, "\(bg) \(used)")
+            for (card, expected) in [(cardBack(), CardCondition.nearMint), (cardBack(chips: 14, corners: 2), .good)] {
+                do { let r = try await analyse(card); XCTAssertEqual(r.condition, expected, "\(bg) \(r)") }
+                catch { XCTFail("\(bg) \(expected) : \(error.localizedDescription)") }
+            }
         }
     }
 
