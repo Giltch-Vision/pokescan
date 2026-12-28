@@ -5,3 +5,4 @@ state/
 .venv/
 .claude/
 MON_CANAL_NTFY.txt
+*.ipa
