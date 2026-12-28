@@ -34,7 +34,8 @@ enum CardCondition: String, Codable, CaseIterable, Identifiable {
 
 /// Cherche la carte dans une photo et la redresse.
 enum CardCrop {
-    static func straighten(_ photo: UIImage, width: Int = 500, height: Int = 700) async -> UIImage? {
+    /// `margin` garde un peu de fond autour de la carte (0,02 = 2 % de chaque côté).
+    static func straighten(_ photo: UIImage, margin: CGFloat = 0, width: Int = 500, height: Int = 700) async -> UIImage? {
         guard let cg = photo.prepared().cgImage else { return nil }
         return await Task.detached(priority: .userInitiated) { () -> UIImage? in
             let request = VNDetectRectanglesRequest()
@@ -47,7 +48,10 @@ enum CardCrop {
             try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([request])
             guard let r = (request.results ?? []).max(by: { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }) else { return nil }
             let w = CGFloat(cg.width), h = CGFloat(cg.height)
-            let p = { (c: CGPoint) in CGPoint(x: c.x * w, y: c.y * h) }
+            let corners = [r.topLeft, r.topRight, r.bottomLeft, r.bottomRight]
+            let middle = CGPoint(x: corners.map(\.x).reduce(0, +) / 4, y: corners.map(\.y).reduce(0, +) / 4)
+            let zoom = 1 + 2 * margin
+            let p = { (c: CGPoint) in CGPoint(x: (middle.x + (c.x - middle.x) * zoom) * w, y: (middle.y + (c.y - middle.y) * zoom) * h) }
             let f = CIFilter.perspectiveCorrection()
             f.inputImage = CIImage(cgImage: cg)
             f.topLeft = p(r.topLeft); f.topRight = p(r.topRight); f.bottomLeft = p(r.bottomLeft); f.bottomRight = p(r.bottomRight)
@@ -83,13 +87,14 @@ enum WearAnalyzer {
     }
 
     static func analyse(_ photo: UIImage) async throws -> Report {
-        guard let card = await CardCrop.straighten(photo), let cg = card.cgImage else {
-            throw AppError("Contour de la carte introuvable. Pose-la sur un fond sombre et uni, bien à plat.")
+        guard let card = await CardCrop.straighten(photo, margin: 0.02), let cg = card.cgImage else {
+            throw AppError("Contour de la carte introuvable. Pose-la bien à plat sur un fond uni, ni bleu ni violet.")
         }
         return try measure(cg)
     }
 
-    /// `card` : dos de la carte, redressé et sans fond.
+    /// `card` : dos de la carte redressé, avec un peu de fond autour.
+    /// On cherche le vrai bord de la carte, puis les endroits où le bleu commence trop loin de ce bord.
     static func measure(_ card: CGImage) throws -> Report {
         let w = 500, h = 700
         var px = [UInt8](repeating: 0, count: w * h * 4)
@@ -101,75 +106,81 @@ enum WearAnalyzer {
         }
         guard drawn else { throw AppError("Photo illisible.") }
 
-        func rgb(_ x: Int, _ y: Int) -> (Double, Double, Double) {
+        func isBlue(_ x: Int, _ y: Int) -> Bool {
+            guard x >= 0, y >= 0, x < w, y < h else { return false }
             let i = (y * w + x) * 4
-            return (Double(px[i]), Double(px[i + 1]), Double(px[i + 2]))
+            let r = Double(px[i]), g = Double(px[i + 1]), b = Double(px[i + 2])
+            return b > r * 1.25 && b > g * 1.03 && b > 28
         }
-        func light(_ c: (Double, Double, Double)) -> Double { 0.299 * c.0 + 0.587 * c.1 + 0.114 * c.2 }
-        func isBlue(_ c: (Double, Double, Double)) -> Bool { c.2 > c.0 * 1.25 && c.2 > c.1 * 1.03 && c.2 > 45 }
-        func isPale(_ c: (Double, Double, Double), _ ref: Double) -> Bool {
-            let hi = max(c.0, c.1, c.2), lo = min(c.0, c.1, c.2)
-            return light(c) > ref + 45 && hi - lo < 0.38 * hi
-        }
-        // Pixel à la profondeur d depuis un bord, à la position t le long de ce bord.
-        func at(_ side: Int, _ d: Int, _ t: Int) -> (Double, Double, Double) {
+        // Côtés : 0 haut, 1 bas, 2 gauche, 3 droite. d = profondeur, t = position le long du côté.
+        func at(_ side: Int, _ d: Int, _ t: Int) -> Bool {
             switch side {
-            case 0: return rgb(t, d)
-            case 1: return rgb(t, h - 1 - d)
-            case 2: return rgb(d, t)
-            default: return rgb(w - 1 - d, t)
+            case 0: return isBlue(t, d)
+            case 1: return isBlue(t, h - 1 - d)
+            case 2: return isBlue(d, t)
+            default: return isBlue(w - 1 - d, t)
             }
         }
 
-        var refs: [Double] = [], blue = 0, seen = 0
-        for side in 0..<4 {
-            var lights: [Double] = []
-            for t in 40..<((side < 2 ? w : h) - 40) {
-                for d in 10..<16 {
-                    let c = at(side, d, t)
-                    lights.append(light(c)); seen += 1
-                    if isBlue(c) { blue += 1 }
-                }
-            }
-            lights.sort()
-            refs.append(lights[lights.count / 2])
-        }
-        guard Double(blue) > 0.6 * Double(seen) else {
-            throw AppError("Bord bleu du dos non reconnu. Photographie le dos de la carte, avec plus de lumière et sur un fond sombre.")
-        }
-
-        var worn = 0, total = 0
+        var edges: [(slope: Double, start: Double)] = [], worn = 0, total = 0
         for side in 0..<4 {
             let n = side < 2 ? w : h
-            var here = 0
-            for t in 8..<(n - 8) {
-                let outer = (3..<9).filter { isPale(at(side, $0, t), refs[side]) }.count
-                // Du blanc qui continue vers l'intérieur est un reflet, pas de l'usure.
-                let deep = (15..<20).filter { isPale(at(side, $0, t), refs[side]) }.count
-                if outer >= 2 && deep < 3 { here += 1 }
+            let ts = Array(40..<(n - 40))
+            // Profondeur où le bleu commence (deux pixels sur trois, pour ignorer le bruit).
+            let first = ts.map { t in (0..<40).first { d in (0..<3).filter { at(side, d + $0, t) }.count >= 2 } ?? 99 }
+            guard first.filter({ $0 >= 99 }).count * 2 < ts.count else {
+                throw AppError("Bord bleu du dos non reconnu. Photographie le dos de la carte, avec plus de lumière.")
             }
-            guard Double(here) < 0.6 * Double(n - 16) else {
-                throw AppError("Impossible de séparer le bord du fond clair. Reprends la photo sur un fond sombre.")
+            // Le bord de la carte est une droite, calculée sur 9 tronçons sans se laisser tromper par l'usure.
+            var xs: [Double] = [], ys: [Double] = []
+            for k in 0..<9 {
+                let a = ts.count * k / 9, b = ts.count * (k + 1) / 9
+                xs.append(Double(ts[a] + ts[b - 1]) / 2)
+                ys.append(Double(first[a..<b].sorted()[(b - a) / 4]))
             }
-            worn += here
-            total += n - 16
+            var slopes: [Double] = []
+            for i in 0..<9 { for j in (i + 1)..<9 { slopes.append((ys[j] - ys[i]) / (xs[j] - xs[i])) } }
+            let slope = median(slopes)
+            let start = median((0..<9).map { ys[$0] - slope * xs[$0] })
+            let ends = [Double(ts[0]), Double(ts[ts.count - 1])].map { slope * $0 + start }
+            guard ends.min()! >= 1 else {
+                throw AppError("Bord de la carte mal détecté. Laisse un peu d'espace autour et évite un fond bleu ou violet.")
+            }
+            guard ends.max()! <= 28 else { throw AppError("Bord de la carte mal détecté. Reprends la photo bien à plat, juste au-dessus.") }
+            edges.append((slope, start))
+            for (t, f) in zip(ts, first) {
+                let late = Double(f) - (slope * Double(t) + start)
+                // Au-delà de 16 pixels, c'est un reflet et non de l'usure.
+                if late >= 3 && late < 16 { worn += 1 }
+            }
+            total += ts.count
         }
 
         var corners = 0
-        let ref = refs.sorted()[1]
-        for (fx, fy) in [(false, false), (true, false), (false, true), (true, true)] {
-            var pale = 0, all = 0
-            for y in 0..<24 {
-                for x in 0..<24 {
-                    // Juste à l'intérieur de l'arrondi du coin.
-                    let r = hypot(Double(24 - x), Double(24 - y))
-                    guard r > 13, r < 20 else { continue }
-                    all += 1
-                    if isPale(rgb(fx ? w - 1 - x : x, fy ? h - 1 - y : y), ref) { pale += 1 }
+        let r = 24.0   // rayon de l'arrondi : 3 mm sur une carte de 63 mm
+        for bottom in [false, true] {
+            for right in [false, true] {
+                let across = edges[right ? 3 : 2], down = edges[bottom ? 1 : 0]
+                let cx = across.slope * (bottom ? Double(h - 1) - r : r) + across.start + r
+                let cy = down.slope * (right ? Double(w - 1) - r : r) + down.start + r
+                var bad = 0
+                for degrees in stride(from: 15.0, to: 76, by: 5) {
+                    let angle = degrees * .pi / 180
+                    let first = (0..<30).first { i in
+                        let rr = r + 4 - Double(i)
+                        let x = Int((cx - rr * cos(angle)).rounded()), y = Int((cy - rr * sin(angle)).rounded())
+                        return isBlue(right ? w - 1 - x : x, bottom ? h - 1 - y : y)
+                    } ?? 99
+                    if first >= 8 { bad += 1 }
                 }
+                if bad >= 4 { corners += 1 }
             }
-            if Double(pale) > 0.2 * Double(all) { corners += 1 }
         }
         return Report(wornEdge: Double(worn) / Double(total), wornCorners: corners)
+    }
+
+    private static func median(_ v: [Double]) -> Double {
+        let s = v.sorted()
+        return s.count % 2 == 1 ? s[s.count / 2] : (s[s.count / 2 - 1] + s[s.count / 2]) / 2
     }
 }

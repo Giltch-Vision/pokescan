@@ -160,7 +160,7 @@ struct CardDetailView: View {
             if analysing { HStack { ProgressView(); Text("Analyse…").padding(.leading, 8) } }
             if let problem { Label(problem, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.orange) }
         } header: { Text("État de la carte") } footer: {
-            Text("L'analyse mesure le blanc sur les bords et les coins du dos, sur ton téléphone. Pose la carte sans pochette sur un fond sombre. Elle ne voit ni les rayures, ni les plis, ni le recto : vérifie et corrige à la main.")
+            Text("L'analyse mesure le blanc sur les bords et les coins du dos, sur ton téléphone. Pose la carte sans pochette sur un fond uni, ni bleu ni violet. Elle ne voit ni les rayures, ni les plis, ni le recto : vérifie et corrige à la main.")
         }
     }
 

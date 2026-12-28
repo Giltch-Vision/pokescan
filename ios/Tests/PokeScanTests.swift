@@ -105,30 +105,42 @@ final class PokeScanTests: XCTestCase {
         }
     }
 
+    /// Pose la carte sur un fond, éventuellement inclinée.
+    private func photo(_ card: UIImage, on background: UIColor, size: CGSize, card c: CGSize, angle: CGFloat = 0) -> UIImage {
+        let format = UIGraphicsImageRendererFormat(); format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { x in
+            background.setFill(); x.fill(CGRect(origin: .zero, size: size))
+            x.cgContext.translateBy(x: size.width / 2, y: size.height / 2); x.cgContext.rotate(by: angle)
+            card.draw(in: CGRect(x: -c.width / 2, y: -c.height / 2, width: c.width, height: c.height))
+        }
+    }
+
     func testWearGrowsWithDamage() throws {
-        func grade(_ i: UIImage) throws -> WearAnalyzer.Report { try WearAnalyzer.measure(XCTUnwrap(i.cgImage)) }
-        XCTAssertEqual(try grade(cardBack()), WearAnalyzer.Report(wornEdge: 0, wornCorners: 0))
-        XCTAssertEqual(try grade(cardBack()).condition, .nearMint)
-        XCTAssertEqual(try grade(cardBack(chips: 4)).condition, .excellent)
-        XCTAssertEqual(try grade(cardBack(corners: 4)).wornCorners, 4)
-        XCTAssertEqual(try grade(cardBack(chips: 14, corners: 2)).condition, .good)
+        func grade(_ i: UIImage, _ bg: UIColor = .darkGray) throws -> WearAnalyzer.Report {
+            try WearAnalyzer.measure(XCTUnwrap(photo(i, on: bg, size: CGSize(width: 500, height: 700), card: CGSize(width: 480, height: 680)).cgImage))
+        }
+        for bg in [UIColor.darkGray, .white, .brown] {
+            XCTAssertEqual(try grade(cardBack(), bg), WearAnalyzer.Report(wornEdge: 0, wornCorners: 0))
+            XCTAssertEqual(try grade(cardBack(chips: 4), bg).condition, .excellent)
+            XCTAssertEqual(try grade(cardBack(corners: 4), bg).wornCorners, 4)
+            XCTAssertEqual(try grade(cardBack(chips: 14, corners: 2), bg).condition, .good)
+        }
+        XCTAssertEqual(WearAnalyzer.Report(wornEdge: 0, wornCorners: 0).condition, .nearMint)
         XCTAssertThrowsError(try grade(cardBack(border: .white)))
         XCTAssertThrowsError(try grade(cardBack(border: .yellow)))
+        XCTAssertThrowsError(try grade(cardBack(), .blue))
     }
 
     func testWearOnTiltedPhoto() async throws {
-        func photo(_ card: UIImage) -> UIImage {
-            let format = UIGraphicsImageRendererFormat(); format.scale = 1
-            return UIGraphicsImageRenderer(size: CGSize(width: 900, height: 1200), format: format).image { c in
-                UIColor(white: 0.45, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 900, height: 1200))
-                c.cgContext.translateBy(x: 450, y: 600); c.cgContext.rotate(by: 0.07)
-                card.draw(in: CGRect(x: -325, y: -455, width: 650, height: 910))
+        for bg in [UIColor(white: 0.45, alpha: 1), .white, .brown] {
+            func analyse(_ i: UIImage) async throws -> WearAnalyzer.Report {
+                try await WearAnalyzer.analyse(photo(i, on: bg, size: CGSize(width: 900, height: 1200), card: CGSize(width: 650, height: 910), angle: 0.07))
             }
+            let clean = try await analyse(cardBack())
+            XCTAssertEqual(clean.condition, .nearMint, "\(bg) \(clean)")
+            let used = try await analyse(cardBack(chips: 14, corners: 2))
+            XCTAssertEqual(used.condition, .good, "\(bg) \(used)")
         }
-        let clean = try await WearAnalyzer.analyse(photo(cardBack()))
-        XCTAssertEqual(clean.condition, .nearMint, "\(clean)")
-        let used = try await WearAnalyzer.analyse(photo(cardBack(chips: 14)))
-        XCTAssertGreaterThan(used.wornEdge, clean.wornEdge + 0.03, "\(used)")
     }
 
     @MainActor func testPhotoDeletedWithCard() {
