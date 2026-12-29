@@ -54,7 +54,7 @@ final class PokeScanTests: XCTestCase {
 
     // MARK: Prix du jour et dépenses
 
-    func testDailyPlan() {
+    @MainActor func testDailyPlan() {
         let old = Date(timeIntervalSinceNow: -3 * 86400)
         func c(_ n: String, id: String?, pi: String?, updated: Date, graded: Date? = nil) -> ScannedCard {
             ScannedCard(name: n, setName: "s", language: .fr, cardId: id, pokeInvestId: pi, updatedAt: updated, gradedAt: graded)
