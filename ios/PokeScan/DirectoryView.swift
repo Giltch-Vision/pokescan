@@ -27,6 +27,7 @@ struct DirectoryView: View {
             List {
                 if !store.cards.isEmpty {
                     LabeledContent("\(store.cards.count) carte\(store.cards.count > 1 ? "s" : "")", value: Money.eur(store.totalEUR)).font(.headline)
+                    priceStatus.font(.caption).foregroundStyle(.secondary)
                 }
                 if grouped {
                     ForEach(Array(sections.enumerated()), id: \.offset) { _, s in
@@ -41,6 +42,7 @@ struct DirectoryView: View {
                     ContentUnavailableView("Aucune carte", systemImage: "camera.viewfinder", description: Text("Scanne ta première carte pour remplir l'annuaire."))
                 }
             }
+            .refreshable { await store.refreshPrices(force: true) }
             .searchable(text: $query, prompt: "Nom ou set")
             .navigationTitle("Annuaire")
             .navigationDestination(for: ScannedCard.self) { CardDetailView(card: $0) }
@@ -50,6 +52,13 @@ struct DirectoryView: View {
                 } label: { Label("Trier", systemImage: "arrow.up.arrow.down") }
             }
         }
+    }
+
+    @ViewBuilder private var priceStatus: some View {
+        let old = store.cards.filter { !Calendar.current.isDateInToday($0.updatedAt) }.count
+        if store.refreshing { HStack { ProgressView(); Text("Mise à jour des prix…").padding(.leading, 8) } }
+        else if old == 0 { Text("Prix vérifiés aujourd'hui") }
+        else { Text("\(old) carte\(old > 1 ? "s" : "") sans prix du jour. Tire vers le bas pour réessayer.") }
     }
 
     private func rows(_ cards: [ScannedCard]) -> some View {
@@ -128,6 +137,9 @@ struct CardDetailView: View {
             }.disabled(loading)
         }
         .refreshable { await refresh() }
+        .onChange(of: store.cards) { _, all in
+            if !loading, let c = all.first(where: { $0.id == card.id }) { card = c }
+        }
         .fullScreenCover(isPresented: $camera) { CameraPicker { back = $0 }.ignoresSafeArea() }
         .onChange(of: picked) { _, item in
             guard let item else { return }

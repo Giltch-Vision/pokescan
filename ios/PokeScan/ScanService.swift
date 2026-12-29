@@ -111,11 +111,15 @@ final class ScanService {
     }
 
     /// Met à jour les prix. Une source en panne n'efface jamais les anciennes valeurs.
-    func refresh(_ card: inout ScannedCard) async {
+    /// Renvoie faux, sans toucher à `updatedAt`, si aucune source n'a répondu.
+    @discardableResult
+    func refresh(_ card: inout ScannedCard, graded: Bool = true) async -> Bool {
+        var answered = false
         if let id = card.cardId {
             var data = try? await TCGdex.card(id, card.language)
             if data == nil, card.language != .en { data = try? await TCGdex.card(id, .en) }
             if let data {
+                answered = true
                 card.name = data.name
                 card.setName = data.set.name
                 card.setId = data.set.id
@@ -142,8 +146,9 @@ final class ScanService {
                 }
             }
         }
-        if let key = card.pokeInvestId ?? card.productId.map(String.init),
-           let p = try? await PokeInvest.prices(key) {
+        if graded, let key = card.pokeInvestKey, let p = try? await PokeInvest.prices(key) {
+            answered = true
+            card.gradedAt = Date()
             card.psa10USD = p.psa("10")?.median_usd ?? card.psa10USD
             card.psa9USD = p.psa("9")?.median_usd ?? card.psa9USD
             card.psa10Sales = p.psa("10")?.sales
@@ -151,11 +156,14 @@ final class ScanService {
             card.rawUSD = p.ungraded?.median_usd ?? card.rawUSD
             card.psaPopulation = p.population?.psa_total ?? card.psaPopulation
         }
-        if (card.rawEUR ?? 0) == 0, let usd = card.rawUSD {
+        // Sans prix Cardmarket (cartes chinoises surtout), le prix suit les ventes en dollars.
+        let noCardmarket = card.avg30EUR == nil && card.rawLowEUR == nil
+        if (card.rawEUR ?? 0) == 0 || noCardmarket, let usd = card.rawUSD {
             let rate = await usdToEur()
             card.rawEUR = usd * rate
         }
-        card.updatedAt = Date()
+        if answered { card.updatedAt = Date() }
+        return answered
     }
 
     func usdToEur() async -> Double {

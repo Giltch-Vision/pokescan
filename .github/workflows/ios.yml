@@ -25,7 +25,7 @@ jobs:
           xcodebuild test -project PokeScan.xcodeproj -scheme PokeScan -destination "id=$UDID" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|warning: unre|Test Case|\*\* TEST|failed" || TESTS=ko
           APP=$(find dd/Build/Products -name PokeScan.app | head -1)
           xcrun simctl install "$UDID" "$APP"; mkdir -p shots
-          for t in annuaire scan alertes reglages; do
+          for t in annuaire scan alertes depenses reglages; do
             xcrun simctl launch --terminate-running-process "$UDID" com.pokescan.app -demo -tab $t; sleep 12
             xcrun simctl io "$UDID" screenshot shots/$t.png
           done
@@ -52,6 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: ipa, path: ios/PokeScan.ipa }
   release:
+    if: github.ref == 'refs/heads/main'   # une branche se teste sans publier de version
     needs: [test, ipa]
     runs-on: ubuntu-latest
     steps:

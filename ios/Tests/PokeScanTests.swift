@@ -52,6 +52,42 @@ final class PokeScanTests: XCTestCase {
         XCTAssertEqual(CardStore(file: f).cards.map(\.name), ["Pikachu"])
     }
 
+    // MARK: Prix du jour et dépenses
+
+    func testDailyPlan() {
+        let old = Date(timeIntervalSinceNow: -3 * 86400)
+        func c(_ n: String, id: String?, pi: String?, updated: Date, graded: Date? = nil) -> ScannedCard {
+            ScannedCard(name: n, setName: "s", language: .fr, cardId: id, pokeInvestId: pi, updatedAt: updated, gradedAt: graded)
+        }
+        let cards = [c("à jour", id: "a", pi: nil, updated: Date()), c("vieille", id: "b", pi: nil, updated: old),
+                     c("chinoise", id: nil, pi: "p1", updated: old, graded: old), c("chinoise faite", id: nil, pi: "p2", updated: Date(), graded: Date())]
+        func names(_ force: Bool, _ n: Int) -> Set<String> {
+            Set(CardStore.plan(cards, force: force, gradedPerDay: n).compactMap { p in cards.first { $0.id == p.id }?.name })
+        }
+        XCTAssertEqual(names(false, 2), ["vieille", "chinoise"])
+        XCTAssertEqual(names(false, 1), ["vieille"], "le quota du jour est déjà utilisé")
+        XCTAssertEqual(names(true, 1), ["vieille", "à jour"])
+    }
+
+    @MainActor func testPriceRefreshKeepsCondition() {
+        let s = CardStore(file: FileManager.default.temporaryDirectory.appending(path: "\(UUID()).json"))
+        var c = ScannedCard(name: "Pikachu", setName: "Base", language: .fr, rawEUR: 1)
+        s.add(c)
+        var edited = c; edited.condition = .good; s.update(edited)
+        c.rawEUR = 2; s.applyPrices(c)
+        XCTAssertEqual(s.cards[0].rawEUR, 2); XCTAssertEqual(s.cards[0].condition, .good)
+        s.remove(c); s.applyPrices(c)
+        XCTAssertTrue(s.cards.isEmpty)
+    }
+
+    func testExpenses() throws {
+        let json = #"{"orders":[{"id":"a#1","shop":"a","number":"1","date":"2026-01-04","total":21.4,"currency":"CHF","refunded":false,"items":[{"name":"Pikachu","qty":1,"price":null}]},{"id":"b#2","shop":"b","number":"2","date":"2025-12-04","total":10,"currency":"EUR","refunded":false,"items":[]},{"id":"b#3","shop":"b","number":"3","date":"2025-12-05","total":99,"currency":"CHF","refunded":true,"items":[]}]}"#
+        let orders = try JSONDecoder().decode(ExpenseFeed.self, from: Data(json.utf8)).orders
+        XCTAssertEqual(Order.totals(orders).map(\.currency), ["CHF", "EUR"])
+        XCTAssertEqual(Order.totals(orders).map(\.value), [21.4, 10])
+        XCTAssertEqual(Order.byMonth(orders).map(\.month), ["2026-01", "2025-12"])
+    }
+
     // MARK: Images
 
     func testImageFallbacks() {

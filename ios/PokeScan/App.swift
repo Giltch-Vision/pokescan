@@ -1,8 +1,12 @@
+import BackgroundTasks
 import SwiftUI
 
 @main
 struct PokeScanApp: App {
     @StateObject private var store: CardStore
+    @StateObject private var expenses = ExpenseStore()
+    @Environment(\.scenePhase) private var phase
+    private static let priceTask = "com.pokescan.prix"   // aussi dans project.yml
 
     init() {
         // Mode démo pour les captures d'écran automatiques : aucune donnée réelle touchée.
@@ -13,7 +17,8 @@ struct PokeScanApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        let store = self.store
+        return WindowGroup {
             Group {
                 // "-demo -fiche 2" ouvre directement une fiche, pour les captures d'écran.
                 if CommandLine.arguments.contains("-fiche"), let c = store.cards.dropFirst(UserDefaults.standard.integer(forKey: "fiche")).first {
@@ -21,9 +26,27 @@ struct PokeScanApp: App {
                 } else { RootView() }
             }
                 .environmentObject(store)
+                .environmentObject(expenses)
                 .tint(.red)
                 .task { store.usdToEur = await ScanService.shared.usdToEur() }
         }
+        .onChange(of: phase, initial: true) { _, p in
+            if p == .active {
+                Task { await store.refreshPrices() }
+                Task { await expenses.load() }
+            } else if p == .background { Self.scheduleRefresh() }
+        }
+        .backgroundTask(.appRefresh(Self.priceTask)) {
+            await Self.scheduleRefresh()
+            await store.refreshPrices()
+        }
+    }
+
+    /// iOS choisit l'heure réelle, et peut sauter des jours si l'app est peu utilisée.
+    @MainActor private static func scheduleRefresh() {
+        let r = BGAppRefreshTaskRequest(identifier: priceTask)
+        r.earliestBeginDate = Date(timeIntervalSinceNow: 6 * 3600)
+        try? BGTaskScheduler.shared.submit(r)
     }
 }
 
@@ -34,6 +57,7 @@ struct RootView: View {
             DirectoryView().tabItem { Label("Annuaire", systemImage: "books.vertical.fill") }.tag("annuaire")
             ScanView().tabItem { Label("Scanner", systemImage: "camera.viewfinder") }.tag("scan")
             SignalsView().tabItem { Label("Alertes", systemImage: "bell.badge.fill") }.tag("alertes")
+            ExpensesView().tabItem { Label("Dépenses", systemImage: "creditcard.fill") }.tag("depenses")
             SettingsView().tabItem { Label("Réglages", systemImage: "gearshape.fill") }.tag("reglages")
         }
     }

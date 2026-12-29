@@ -17,6 +17,20 @@ Installe [ntfy](https://apps.apple.com/app/ntfy/id1625396347), touche **+** et a
 - Si une image manque dans la langue de la carte, l'app essaie la version anglaise ou japonaise (c'est indiqué sous l'image), puis la photo de ton scan. Les scellés chinois n'ont pas d'image : aucune source gratuite trouvée.
 - Sur la fiche d'une carte, choisis son état (échelle Cardmarket, de MT à PO) ou photographie le dos : l'app mesure le blanc sur les bords et les coins. C'est une estimation : elle ne voit ni les rayures, ni les plis, ni le recto.
 
+## Prix du jour
+À la première ouverture de la journée, l'app actualise toutes les cartes de l'annuaire (tirer la liste vers le bas force une nouvelle vérification). iOS peut aussi le faire en arrière-plan, sans garantie d'heure. Les prix PSA et ceux des cartes chinoises viennent de PokeInvest, dont les appels sont limités : ils sont actualisés à tour de rôle, 5 cartes par jour sans clé, 12 avec.
+
+## Suivre ses dépenses
+L'onglet Dépenses lit les confirmations de commande Pokémon reçues sur Gmail. Le script `apps-script/depenses.gs` tourne dans ton compte Google : aucun achat ne passe par ce dépôt, qui est public. À faire une fois, sur ordinateur :
+1. Ouvre [script.google.com/create](https://script.google.com/create), efface le contenu et colle [depenses.gs](apps-script/depenses.gs). Enregistre.
+2. Choisis la fonction `tester`, clique sur **Exécuter** et autorise l'accès. Google avertit que l'app n'est pas validée, car c'est ton propre script : **Paramètres avancés** > **Accéder à…**. Les commandes trouvées s'affichent dans le journal.
+3. **Déployer** > **Nouveau déploiement** > type **Application Web**. Exécuter en tant que : **Moi**. Qui a accès : **Tout le monde**. Déploie et copie l'adresse qui finit par `/exec`.
+4. Dans l'app : Réglages > Dépenses, colle l'adresse.
+
+« Tout le monde » veut dire que quiconque possède cette adresse voit tes commandes : garde-la secrète. Pour la couper, archive le déploiement. Google demande un accès complet à Gmail (il ne propose pas moins pour ce type de script), mais le script ne fait que lire.
+
+Une commande est reconnue si le mail parle de Pokémon ou de Cardmarket et contient un numéro de commande et un total. Les achats en magasin ou sans mail n'y sont pas. Test : `node apps-script/test.js`.
+
 ## Prix PSA
 Crée une clé gratuite sur [PokeInvest](https://www.pokeinvest.io/data-api/free) et colle-la dans Réglages.
 

@@ -47,7 +47,10 @@ struct ScannedCard: Codable, Identifiable, Hashable {
     var condition: CardCondition?
     var conditionNote: String?        // renseigné seulement par l'analyse automatique
     var scannedAt = Date()
-    var updatedAt = Date()
+    var updatedAt = Date()            // dernière réponse d'une source de prix
+    var gradedAt: Date?               // dernière réponse de PokeInvest (appels limités)
+
+    var pokeInvestKey: String? { pokeInvestId ?? productId.map(String.init) }
 
     /// Évolution du prix moyen de la semaine par rapport au mois.
     var weeklyTrend: Double? {

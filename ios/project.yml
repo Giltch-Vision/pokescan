@@ -27,6 +27,8 @@ targets:
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.pokescan.prix]
         NSCameraUsageDescription: "La caméra sert à photographier tes cartes Pokémon pour les identifier."
   PokeScanTests:
     type: bundle.unit-test
