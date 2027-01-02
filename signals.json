@@ -1,0 +1,2319 @@
+{
+ "generatedAt": "02/01/2027 20:46 UTC",
+ "usdToEur": 0.94473,
+ "model": {
+  "horizonDays": 84,
+  "summary": "Test sur 11 dates passées jamais vues par le modèle, à 84 jours, achat au prix réellement affiché, avant frais : cartes choisies +12,5 % (médiane du marché +2,6 %), scellé choisi -1,2 % (marché -1,8 %). Frais de vente et de port non déduits : sur 3 mois le scellé n'a pas été rentable, il se juge sur le long terme. Prix américains. Le passé ne garantit rien."
+ },
+ "cards": [
+  {
+   "id": "tp567465|Holofoil",
+   "name": "Crispin",
+   "nameFr": "Rubépin",
+   "setName": "Stellar Crown",
+   "setNameFr": "Couronne Stellaire",
+   "kind": "Ultra Rare",
+   "image": "https://assets.tcgdex.net/fr/sv/sv07/164/high.jpg",
+   "priceEUR": 5.56,
+   "lowEUR": 4.19,
+   "score": 91,
+   "expected": 0.195,
+   "change7": -0.012,
+   "change30": 0.116,
+   "change90": 0.532,
+   "reasons": [
+    "38 % moins cher en Europe qu'aux États-Unis",
+    "Offre Cardmarket 25 % sous la cote",
+    "Cote en hausse de 53 % sur 3 mois"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Crispin+164",
+     "priceEUR": 4.19,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Crispin+164",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp90742|Holofoil",
+   "name": "Zekrom EX",
+   "nameFr": "Zekrom-EX",
+   "setName": "Legendary Treasures",
+   "setNameFr": "Legendary Treasures",
+   "kind": "Rare",
+   "image": "https://assets.tcgdex.net/en/bw/bw11/52/high.jpg",
+   "priceEUR": 11.96,
+   "lowEUR": 3.99,
+   "score": 89,
+   "expected": 0.231,
+   "change7": 0.085,
+   "change30": 0.078,
+   "change90": 0.085,
+   "reasons": [
+    "Demande européenne en hausse (+8 % sur 7 j contre 30 j)",
+    "Cote en hausse de 9 % sur 3 mois",
+    "Tout le set prend de la valeur"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Zekrom+EX+52",
+     "priceEUR": 3.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Zekrom+EX+52",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp534463|Holofoil",
+   "name": "Scyther",
+   "nameFr": "Insécateur",
+   "setName": "Paldean Fates",
+   "setNameFr": "Destinées de Paldea",
+   "kind": "Shiny rare",
+   "image": "https://assets.tcgdex.net/fr/sv/sv04.5/095/high.jpg",
+   "priceEUR": 8.34,
+   "lowEUR": 3,
+   "score": 89,
+   "expected": 0.22,
+   "change7": 0.003,
+   "change30": 0.317,
+   "change90": 0.328,
+   "reasons": [
+    "33 % moins cher en Europe qu'aux États-Unis",
+    "Demande européenne en hausse (+0 % sur 7 j contre 30 j)",
+    "Cote en hausse de 33 % sur 3 mois"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Scyther+095",
+     "priceEUR": 3,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Scyther+095",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp451835|Holofoil",
+   "name": "Ho-Oh V (Full Art)",
+   "nameFr": "Ho-Oh V",
+   "setName": "Silver Tempest",
+   "setNameFr": "Tempête Argentée",
+   "kind": "Ultra Rare",
+   "image": "https://assets.tcgdex.net/fr/swsh/swsh12/187/high.jpg",
+   "priceEUR": 10.46,
+   "lowEUR": 4,
+   "score": 88,
+   "expected": 0.202,
+   "change7": 0.022,
+   "change30": 0.211,
+   "change90": 0.488,
+   "reasons": [
+    "Demande européenne en hausse (+2 % sur 7 j contre 30 j)",
+    "Cote en hausse de 49 % sur 3 mois",
+    "Tout le set prend de la valeur"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Ho-Oh+V+%28Full+Art%29+187",
+     "priceEUR": 4,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Ho-Oh+V+%28Full+Art%29+187",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp497693|Holofoil",
+   "name": "Skeledirge ex",
+   "nameFr": "Flâmigator-ex",
+   "setName": "Paldea Evolved",
+   "setNameFr": "Évolutions à Paldea",
+   "kind": "Hyper rare",
+   "image": "https://assets.tcgdex.net/fr/sv/sv02/272/high.jpg",
+   "priceEUR": 5.13,
+   "lowEUR": 2,
+   "score": 85,
+   "expected": 0.246,
+   "change7": -0.027,
+   "change30": 0.236,
+   "change90": 0.338,
+   "reasons": [
+    "36 % moins cher en Europe qu'aux États-Unis",
+    "Cote en hausse de 34 % sur 3 mois"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Skeledirge+ex+272",
+     "priceEUR": 2,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Skeledirge+ex+272",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp497626|Holofoil",
+   "name": "Grafaiai",
+   "nameFr": "Tag-Tag",
+   "setName": "Paldea Evolved",
+   "setNameFr": "Évolutions à Paldea",
+   "kind": "Illustration rare",
+   "image": "https://assets.tcgdex.net/fr/sv/sv02/223/high.jpg",
+   "priceEUR": 5.65,
+   "lowEUR": 2.1,
+   "score": 85,
+   "expected": 0.242,
+   "change7": -0.007,
+   "change30": 0.293,
+   "change90": 0.208,
+   "reasons": [
+    "37 % moins cher en Europe qu'aux États-Unis",
+    "Cote en hausse de 21 % sur 3 mois"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Grafaiai+223",
+     "priceEUR": 2.1,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Grafaiai+223",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp509952|Holofoil",
+   "name": "Scizor",
+   "nameFr": "Cizayox",
+   "setName": "Obsidian Flames",
+   "setNameFr": "Flammes Obsidiennes",
+   "kind": "Illustration rare",
+   "image": "https://assets.tcgdex.net/fr/sv/sv03/205/high.jpg",
+   "priceEUR": 9.02,
+   "lowEUR": 3.5,
+   "score": 84,
+   "expected": 0.216,
+   "change7": -0.005,
+   "change30": 0.187,
+   "change90": 0.043,
+   "reasons": [
+    "33 % moins cher en Europe qu'aux États-Unis",
+    "27 % sous son plus haut de 6 mois, prix stabilisé"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Scizor+205",
+     "priceEUR": 3.5,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Scizor+205",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp88752|Holofoil",
+   "name": "Riolu",
+   "nameFr": "Riolu",
+   "setName": "POP Series 6",
+   "setNameFr": "POP Series 6",
+   "kind": "Uncommon",
+   "image": "https://assets.tcgdex.net/en/pop/pop6/8/high.jpg",
+   "priceEUR": 56.45,
+   "lowEUR": 54.99,
+   "score": 83,
+   "expected": 0.195,
+   "change7": 0.316,
+   "change30": 0.082,
+   "change90": 0.048,
+   "reasons": [
+    "Tout le set prend de la valeur"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Riolu+008",
+     "priceEUR": 54.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Riolu+008",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp90142|Unlimited",
+   "name": "Umbreon (32)",
+   "nameFr": "Noctali",
+   "setName": "Neo Discovery",
+   "setNameFr": "Neo Discovery",
+   "kind": "Rare",
+   "image": "https://assets.tcgdex.net/fr/neo/neo2/32/high.jpg",
+   "priceEUR": 173.59,
+   "lowEUR": 80,
+   "score": 77,
+   "expected": 0.24,
+   "change7": -0.21,
+   "change30": 0.2,
+   "change90": 0.418,
+   "reasons": [
+    "Cote en hausse de 42 % sur 3 mois",
+    "Tout le set prend de la valeur",
+    "Pokémon très demandé par rapport aux cartes de même rareté"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue",
+    "Prix européen en baisse (-21 %)"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Umbreon+%2832%29+32",
+     "priceEUR": 80,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Umbreon+%2832%29+32",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp87431|Holofoil",
+   "name": "Mewtwo EX",
+   "nameFr": "Mewtwo-EX",
+   "setName": "Legendary Treasures",
+   "setNameFr": "Legendary Treasures",
+   "kind": "Rare",
+   "image": "https://assets.tcgdex.net/en/bw/bw11/54/high.jpg",
+   "priceEUR": 16.85,
+   "lowEUR": 7,
+   "score": 76,
+   "expected": 0.222,
+   "change7": -0.255,
+   "change30": 0.071,
+   "change90": 0.239,
+   "reasons": [
+    "Cote en hausse de 24 % sur 3 mois",
+    "Tout le set prend de la valeur"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue",
+    "Prix européen en baisse (-25 %)"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Mewtwo+EX+54",
+     "priceEUR": 7,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Mewtwo+EX+54",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "tp42444|Holofoil",
+   "name": "Alakazam",
+   "nameFr": "Alakazam",
+   "setName": "Base Set 2",
+   "setNameFr": "Base Set 2",
+   "kind": "Rare",
+   "image": "https://assets.tcgdex.net/en/base/base4/1/high.jpg",
+   "priceEUR": 27.52,
+   "lowEUR": 12,
+   "score": 75,
+   "expected": 0.197,
+   "change7": -0.355,
+   "change30": 0.156,
+   "change90": 0.074,
+   "reasons": [
+    "51 % moins cher en Europe qu'aux États-Unis",
+    "Tout le set prend de la valeur",
+    "Pokémon très demandé par rapport aux cartes de même rareté"
+   ],
+   "risks": [
+    "Offre la plus basse très loin de la cote : souvent une carte abîmée ou dans une autre langue",
+    "Prix européen en baisse (-36 %)"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Alakazam+001",
+     "priceEUR": 12,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Alakazam+001",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  }
+ ],
+ "sealed": [
+  {
+   "id": "tp704153|Normal",
+   "name": "30th Celebration Poster Collection",
+   "nameFr": null,
+   "setName": "30th Celebration",
+   "setNameFr": "30ᵉ Anniversaire",
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704153_in_1000x1000.jpg",
+   "priceEUR": 26.94,
+   "lowEUR": 23,
+   "score": 93,
+   "expected": 0.266,
+   "change7": null,
+   "change30": -0.015,
+   "change90": -0.205,
+   "reasons": [
+    "Offre Cardmarket 15 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=30th+Celebration+Poster+Collection",
+     "priceEUR": 23,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=30th+Celebration+Poster+Collection",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=30th+Celebration+Poster+Collection",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=30th+Celebration+Poster+Collection",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp704168|Normal",
+   "name": "30th Celebration Greninja ex Box",
+   "nameFr": null,
+   "setName": "30th Celebration",
+   "setNameFr": "30ᵉ Anniversaire",
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704168_in_1000x1000.jpg",
+   "priceEUR": 40.94,
+   "lowEUR": 29.99,
+   "score": 92,
+   "expected": 0.197,
+   "change7": null,
+   "change30": 0.033,
+   "change90": -0.251,
+   "reasons": [
+    "Offre Cardmarket 27 % sous la cote"
+   ],
+   "risks": [
+    "Prix très variable",
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=30th+Celebration+Greninja+ex+Box",
+     "priceEUR": 29.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=30th+Celebration+Greninja+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=30th+Celebration+Greninja+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=30th+Celebration+Greninja+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp616303|Normal",
+   "name": "Hop's Zacian ex Box",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/616303_in_1000x1000.jpg",
+   "priceEUR": 28.1,
+   "lowEUR": 22.5,
+   "score": 92,
+   "expected": 0.135,
+   "change7": null,
+   "change30": 0.016,
+   "change90": -0.092,
+   "reasons": [
+    "Offre Cardmarket 20 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Hop%27s+Zacian+ex+Box",
+     "priceEUR": 22.5,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Hop%27s+Zacian+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Hop%27s+Zacian+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Hop%27s+Zacian+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp704155|Normal",
+   "name": "30th Celebration Sylveon ex Box",
+   "nameFr": null,
+   "setName": "30th Celebration",
+   "setNameFr": "30ᵉ Anniversaire",
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/704155_in_1000x1000.jpg",
+   "priceEUR": 37.86,
+   "lowEUR": 30,
+   "score": 91,
+   "expected": 0.107,
+   "change7": null,
+   "change30": 0.008,
+   "change90": -0.176,
+   "reasons": [
+    "Offre Cardmarket 21 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=30th+Celebration+Sylveon+ex+Box",
+     "priceEUR": 30,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=30th+Celebration+Sylveon+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=30th+Celebration+Sylveon+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=30th+Celebration+Sylveon+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp682939|Normal",
+   "name": "Mega Zygarde ex Premium Collection",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/682939_in_1000x1000.jpg",
+   "priceEUR": 44.58,
+   "lowEUR": 28.9,
+   "score": 91,
+   "expected": 0.099,
+   "change7": null,
+   "change30": -0.068,
+   "change90": -0.121,
+   "reasons": [
+    "Offre Cardmarket 35 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Mega+Zygarde+ex+Premium+Collection",
+     "priceEUR": 28.9,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Mega+Zygarde+ex+Premium+Collection",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Mega+Zygarde+ex+Premium+Collection",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Mega+Zygarde+ex+Premium+Collection",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp684456|Normal",
+   "name": "Chaos Rising Booster Bundle",
+   "nameFr": null,
+   "setName": "Chaos Rising",
+   "setNameFr": "Chaos Ascendant",
+   "kind": "Bundle",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684456_in_1000x1000.jpg",
+   "priceEUR": 35.07,
+   "lowEUR": 26,
+   "score": 91,
+   "expected": 0.099,
+   "change7": null,
+   "change30": -0.029,
+   "change90": -0.102,
+   "reasons": [
+    "Offre Cardmarket 26 % sous la cote"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Chaos+Rising+Booster+Bundle",
+     "priceEUR": 26,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Chaos+Rising+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Chaos+Rising+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Chaos+Rising+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp624676|Normal",
+   "name": "Destined Rivals Elite Trainer Box",
+   "nameFr": null,
+   "setName": "Destined Rivals",
+   "setNameFr": "Rivalités Destinées",
+   "kind": "ETB",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/624676_in_1000x1000.jpg",
+   "priceEUR": 107.17,
+   "lowEUR": 97.49,
+   "score": 90,
+   "expected": 0.083,
+   "change7": null,
+   "change30": 0.013,
+   "change90": -0.037,
+   "reasons": [
+    "Offre Cardmarket 9 % sous la cote",
+    "Set ancien : le scellé se raréfie"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Destined+Rivals+Elite+Trainer+Box",
+     "priceEUR": 97.49,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Destined+Rivals+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Destined+Rivals+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Destined+Rivals+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp692942|Normal",
+   "name": "Pitch Black Booster Bundle",
+   "nameFr": null,
+   "setName": "Pitch Black",
+   "setNameFr": "Nuit Noire",
+   "kind": "Bundle",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692942_in_1000x1000.jpg",
+   "priceEUR": 34.42,
+   "lowEUR": 30,
+   "score": 90,
+   "expected": 0.079,
+   "change7": null,
+   "change30": -0.064,
+   "change90": -0.092,
+   "reasons": [
+    "Offre Cardmarket 13 % sous la cote"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Pitch+Black+Booster+Bundle",
+     "priceEUR": 30,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Pitch+Black+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Pitch+Black+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Pitch+Black+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp684450|Normal",
+   "name": "Chaos Rising Elite Trainer Box",
+   "nameFr": null,
+   "setName": "Chaos Rising",
+   "setNameFr": "Chaos Ascendant",
+   "kind": "ETB",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/684450_in_1000x1000.jpg",
+   "priceEUR": 63.51,
+   "lowEUR": 42.98,
+   "score": 90,
+   "expected": 0.078,
+   "change7": null,
+   "change30": 0.071,
+   "change90": 0.135,
+   "reasons": [
+    "Offre Cardmarket 32 % sous la cote",
+    "Cote en hausse de 13 % sur 3 mois"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Chaos+Rising+Elite+Trainer+Box",
+     "priceEUR": 42.98,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Chaos+Rising+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Chaos+Rising+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Chaos+Rising+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp692947|Normal",
+   "name": "Pitch Black Elite Trainer Box",
+   "nameFr": null,
+   "setName": "Pitch Black",
+   "setNameFr": "Nuit Noire",
+   "kind": "ETB",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+   "priceEUR": 67.17,
+   "lowEUR": 44.9,
+   "score": 90,
+   "expected": 0.076,
+   "change7": null,
+   "change30": 0.038,
+   "change90": 0.019,
+   "reasons": [
+    "Offre Cardmarket 33 % sous la cote",
+    "29 % sous son plus haut de 6 mois, prix stabilisé"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Pitch+Black+Elite+Trainer+Box",
+     "priceEUR": 44.9,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Pitch+Black+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Pitch+Black+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Pitch+Black+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp516577|Normal",
+   "name": "Roaring Moon ex Box",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/516577_in_1000x1000.jpg",
+   "priceEUR": 35.86,
+   "lowEUR": 22,
+   "score": 89,
+   "expected": 0.067,
+   "change7": null,
+   "change30": 0.023,
+   "change90": 0.098,
+   "reasons": [
+    "Offre Cardmarket 39 % sous la cote",
+    "Cote en hausse de 10 % sur 3 mois"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Roaring+Moon+ex+Box",
+     "priceEUR": 22,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Roaring+Moon+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Roaring+Moon+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Roaring+Moon+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp692946|Normal",
+   "name": "Pitch Black Build & Battle Box",
+   "nameFr": null,
+   "setName": "Pitch Black",
+   "setNameFr": "Nuit Noire",
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/692946_in_1000x1000.jpg",
+   "priceEUR": 34.06,
+   "lowEUR": 23,
+   "score": 88,
+   "expected": 0.065,
+   "change7": null,
+   "change30": -0.035,
+   "change90": -0.122,
+   "reasons": [
+    "Offre Cardmarket 32 % sous la cote"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Pitch+Black+Build+%26+Battle+Box",
+     "priceEUR": 23,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Pitch+Black+Build+%26+Battle+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Pitch+Black+Build+%26+Battle+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Pitch+Black+Build+%26+Battle+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp593355|Normal",
+   "name": "Prismatic Evolutions Elite Trainer Box",
+   "nameFr": null,
+   "setName": "Prismatic Evolutions",
+   "setNameFr": "Évolutions Prismatiques",
+   "kind": "ETB",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/593355_in_1000x1000.jpg",
+   "priceEUR": 146.31,
+   "lowEUR": 87.99,
+   "score": 88,
+   "expected": 0.063,
+   "change7": null,
+   "change30": 0.112,
+   "change90": 0.055,
+   "reasons": [
+    "Offre Cardmarket 40 % sous la cote",
+    "18 % sous son plus haut de 6 mois, prix stabilisé",
+    "Set ancien : le scellé se raréfie"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Prismatic+Evolutions+Elite+Trainer+Box",
+     "priceEUR": 87.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Prismatic+Evolutions+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Prismatic+Evolutions+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Prismatic+Evolutions+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp484372|Normal",
+   "name": "Cyclizar ex Box",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/484372_in_1000x1000.jpg",
+   "priceEUR": 36.13,
+   "lowEUR": 23.8,
+   "score": 88,
+   "expected": 0.061,
+   "change7": null,
+   "change30": 0.0,
+   "change90": 0.134,
+   "reasons": [
+    "Offre Cardmarket 34 % sous la cote",
+    "Cote en hausse de 13 % sur 3 mois"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Cyclizar+ex+Box",
+     "priceEUR": 23.8,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Cyclizar+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Cyclizar+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Cyclizar+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp672396|Normal",
+   "name": "Perfect Order Booster Bundle",
+   "nameFr": null,
+   "setName": "Perfect Order",
+   "setNameFr": "Équilibre Parfait",
+   "kind": "Bundle",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672396_in_1000x1000.jpg",
+   "priceEUR": 35.39,
+   "lowEUR": 27.5,
+   "score": 88,
+   "expected": 0.056,
+   "change7": null,
+   "change30": -0.043,
+   "change90": -0.122,
+   "reasons": [
+    "Offre Cardmarket 22 % sous la cote"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Perfect+Order+Booster+Bundle",
+     "priceEUR": 27.5,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Perfect+Order+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Perfect+Order+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Perfect+Order+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp672401|Normal",
+   "name": "Perfect Order Elite Trainer Box",
+   "nameFr": null,
+   "setName": "Perfect Order",
+   "setNameFr": "Équilibre Parfait",
+   "kind": "ETB",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672401_in_1000x1000.jpg",
+   "priceEUR": 63.84,
+   "lowEUR": 39,
+   "score": 88,
+   "expected": 0.054,
+   "change7": null,
+   "change30": 0.066,
+   "change90": -0.082,
+   "reasons": [
+    "Offre Cardmarket 39 % sous la cote",
+    "15 % sous son plus haut de 6 mois, prix stabilisé"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Perfect+Order+Elite+Trainer+Box",
+     "priceEUR": 39,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Perfect+Order+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Perfect+Order+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Perfect+Order+Elite+Trainer+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp672735|Normal",
+   "name": "Ascended Heroes Mega Feraligatr ex Box",
+   "nameFr": null,
+   "setName": "Ascended Heroes",
+   "setNameFr": "Héros Transcendants",
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/672735_in_1000x1000.jpg",
+   "priceEUR": 39.1,
+   "lowEUR": 23,
+   "score": 87,
+   "expected": 0.053,
+   "change7": null,
+   "change30": 0.115,
+   "change90": -0.155,
+   "reasons": [
+    "Offre Cardmarket 41 % sous la cote",
+    "18 % sous son plus haut de 6 mois, prix stabilisé"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Ascended+Heroes+Mega+Feraligatr+ex+Box",
+     "priceEUR": 23,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Ascended+Heroes+Mega+Feraligatr+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Ascended+Heroes+Mega+Feraligatr+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Ascended+Heroes+Mega+Feraligatr+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp668590|Normal",
+   "name": "Pokemon Day 2026 Collection",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668590_in_1000x1000.jpg",
+   "priceEUR": 23.19,
+   "lowEUR": 12.9,
+   "score": 87,
+   "expected": 0.048,
+   "change7": null,
+   "change30": -0.026,
+   "change90": -0.031,
+   "reasons": [
+    "Offre Cardmarket 44 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Pokemon+Day+2026+Collection",
+     "priceEUR": 12.9,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Pokemon+Day+2026+Collection",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Pokemon+Day+2026+Collection",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Pokemon+Day+2026+Collection",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp668541|Normal",
+   "name": "Ascended Heroes Booster Bundle",
+   "nameFr": null,
+   "setName": "Ascended Heroes",
+   "setNameFr": "Héros Transcendants",
+   "kind": "Bundle",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/668541_in_1000x1000.jpg",
+   "priceEUR": 69.01,
+   "lowEUR": 38.39,
+   "score": 87,
+   "expected": 0.045,
+   "change7": null,
+   "change30": 0.113,
+   "change90": -0.016,
+   "reasons": [
+    "Offre Cardmarket 44 % sous la cote"
+   ],
+   "risks": [],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Ascended+Heroes+Booster+Bundle",
+     "priceEUR": 38.39,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Ascended+Heroes+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Ascended+Heroes+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Ascended+Heroes+Booster+Bundle",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  },
+  {
+   "id": "tp575897|Normal",
+   "name": "Bloodmoon Ursaluna ex Box",
+   "nameFr": null,
+   "setName": "Miscellaneous Cards & Products",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/575897_in_1000x1000.jpg",
+   "priceEUR": 36.05,
+   "lowEUR": 24.9,
+   "score": 87,
+   "expected": 0.045,
+   "change7": null,
+   "change30": 0.014,
+   "change90": 0.057,
+   "reasons": [
+    "Offre Cardmarket 31 % sous la cote"
+   ],
+   "risks": [
+    "Set récent : les prix baissent souvent dans les premiers mois"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Bloodmoon+Ursaluna+ex+Box",
+     "priceEUR": 24.9,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Bloodmoon+Ursaluna+ex+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    },
+    {
+     "name": "Philibert",
+     "url": "https://www.philibertnet.com/fr/recherche?search_query=Bloodmoon+Ursaluna+ex+Box",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Playin",
+     "url": "https://www.play-in.com/fr/gamme/3/pokemon",
+     "priceEUR": null,
+     "note": "Boutique française"
+    },
+    {
+     "name": "Fnac",
+     "url": "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Bloodmoon+Ursaluna+ex+Box",
+     "priceEUR": null,
+     "note": "Choisis « vendu par Fnac »"
+    }
+   ]
+  }
+ ],
+ "chinese": [
+  {
+   "id": "cm834694",
+   "name": "Gengar VMAX",
+   "nameFr": null,
+   "setName": "Nine Colors Gathering - Origin Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh8/157/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 8.47,
+   "lowEUR": 6.99,
+   "score": 76,
+   "expected": null,
+   "change7": 0.142,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 17 % sous la cote",
+    "Demande européenne en hausse (+14 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Gengar+VMAX+Nine+Colors+Gathering+-+Origin+Jumbo",
+     "priceEUR": 6.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Gengar+VMAX+Nine+Colors+Gathering+-+Origin+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm834527",
+   "name": "Leafeon VMAX",
+   "nameFr": null,
+   "setName": "Nine Colors Gathering - Friends Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh7/8/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 125.06,
+   "lowEUR": 100,
+   "score": 76,
+   "expected": null,
+   "change7": 0.138,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 20 % sous la cote",
+    "Demande européenne en hausse (+14 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Leafeon+VMAX+Nine+Colors+Gathering+-+Friends+Jumbo",
+     "priceEUR": 100,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Leafeon+VMAX+Nine+Colors+Gathering+-+Friends+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm855432",
+   "name": "Arceus & Dialga & Palkia GX",
+   "nameFr": null,
+   "setName": "Arceus & Dialga & Palkia GX Premium Deck Building",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/sm/sm12/156/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 10.95,
+   "lowEUR": 9.5,
+   "score": 76,
+   "expected": null,
+   "change7": 0.136,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 13 % sous la cote",
+    "Demande européenne en hausse (+14 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Arceus+%26+Dialga+%26+Palkia+GX+Arceus+%26+Dialga+%26+Palkia+GX+Premium+Deck+Building",
+     "priceEUR": 9.5,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Arceus+%26+Dialga+%26+Palkia+GX+Arceus+%26+Dialga+%26+Palkia+GX+Premium+Deck+Building",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm846972",
+   "name": "Gardevoir VMAX",
+   "nameFr": null,
+   "setName": "Dynamax Clash - Thunder Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh3.5/17/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 13.55,
+   "lowEUR": 10.5,
+   "score": 76,
+   "expected": null,
+   "change7": 0.135,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 23 % sous la cote",
+    "Demande européenne en hausse (+14 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Gardevoir+VMAX+Dynamax+Clash+-+Thunder+Jumbo",
+     "priceEUR": 10.5,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Gardevoir+VMAX+Dynamax+Clash+-+Thunder+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm853791",
+   "name": "Gardevoir GX",
+   "nameFr": null,
+   "setName": "Storming Emergence - Abundant Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/sm/sm3/93/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 14.36,
+   "lowEUR": 9.9,
+   "score": 75,
+   "expected": null,
+   "change7": 0.125,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 31 % sous la cote",
+    "Demande européenne en hausse (+12 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Gardevoir+GX+Storming+Emergence+-+Abundant+Jumbo",
+     "priceEUR": 9.9,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Gardevoir+GX+Storming+Emergence+-+Abundant+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm892643",
+   "name": "Eevee ex",
+   "nameFr": null,
+   "setName": "Terastal Gathering Badge",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/sv/sv08.5/075/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 17.84,
+   "lowEUR": 13,
+   "score": 75,
+   "expected": null,
+   "change7": 0.12,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 27 % sous la cote",
+    "Demande européenne en hausse (+12 % sur 7 j contre 30 j)"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Eevee+ex+Terastal+Gathering+Badge",
+     "priceEUR": 13,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Eevee+ex+Terastal+Gathering+Badge",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm824075",
+   "name": "Skeledirge ex",
+   "nameFr": null,
+   "setName": "Miracle Journey Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/sv/svp/034/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 23.31,
+   "lowEUR": 20,
+   "score": 75,
+   "expected": null,
+   "change7": 0.224,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 14 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Skeledirge+ex+Miracle+Journey+Jumbo",
+     "priceEUR": 20,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Skeledirge+ex+Miracle+Journey+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm824076",
+   "name": "Quaquaval ex",
+   "nameFr": null,
+   "setName": "Miracle Journey Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/sv/svp/035/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 14.02,
+   "lowEUR": 11.99,
+   "score": 75,
+   "expected": null,
+   "change7": 0.341,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 14 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Quaquaval+ex+Miracle+Journey+Jumbo",
+     "priceEUR": 11.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Quaquaval+ex+Miracle+Journey+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm825439",
+   "name": "Sylveon",
+   "nameFr": null,
+   "setName": "Gem Pack Vol. 2",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/swsh/swshp/SWSH211/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 88.95,
+   "lowEUR": 49.95,
+   "score": 75,
+   "expected": null,
+   "change7": 0.214,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 44 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Sylveon+Gem+Pack+Vol.+2",
+     "priceEUR": 49.95,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Sylveon+Gem+Pack+Vol.+2",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm834535",
+   "name": "Umbreon VMAX",
+   "nameFr": null,
+   "setName": "Nine Colors Gathering - Friends Jumbo",
+   "setNameFr": null,
+   "kind": "Carte",
+   "image": "https://assets.tcgdex.net/en/swsh/swsh7/95/high.jpg",
+   "imageNote": "Image de la version anglaise : l'illustration chinoise peut être différente",
+   "priceEUR": 20.47,
+   "lowEUR": 14,
+   "score": 75,
+   "expected": null,
+   "change7": 0.337,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Se vend régulièrement en Europe",
+    "Offre Cardmarket 32 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Umbreon+VMAX+Nine+Colors+Gathering+-+Friends+Jumbo",
+     "priceEUR": 14,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Umbreon+VMAX+Nine+Colors+Gathering+-+Friends+Jumbo",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm761140",
+   "name": "Chinese 2024 Lunar New Year Red Promo Pack",
+   "nameFr": null,
+   "setName": "Exclusivité chinoise",
+   "setNameFr": null,
+   "kind": "Scellé",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 13.6,
+   "lowEUR": 11.49,
+   "score": 63,
+   "expected": null,
+   "change7": -0.031,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 16 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Chinese+2024+Lunar+New+Year+Red+Promo+Pack",
+     "priceEUR": 11.49,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Chinese+2024+Lunar+New+Year+Red+Promo+Pack",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm780131",
+   "name": "CS2.5C: Brilliant Counterattack Booster Box",
+   "nameFr": null,
+   "setName": "Brilliant Counterattack",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 63.04,
+   "lowEUR": 54.99,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 13 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CS2.5C%3A+Brilliant+Counterattack+Booster+Box",
+     "priceEUR": 54.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CS2.5C%3A+Brilliant+Counterattack+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm780140",
+   "name": "CS1.5C: Dynamax Tactics Booster Box",
+   "nameFr": null,
+   "setName": "Dynamax Tactics",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 57.18,
+   "lowEUR": 47.99,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 16 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CS1.5C%3A+Dynamax+Tactics+Booster+Box",
+     "priceEUR": 47.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CS1.5C%3A+Dynamax+Tactics+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm781852",
+   "name": "CS5.1C: Radiant Energy Vol. 2 Booster",
+   "nameFr": null,
+   "setName": "Radiant Energy Vol. 2",
+   "setNameFr": null,
+   "kind": "Scellé",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 19.36,
+   "lowEUR": 14.95,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 23 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CS5.1C%3A+Radiant+Energy+Vol.+2+Booster",
+     "priceEUR": 14.95,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CS5.1C%3A+Radiant+Energy+Vol.+2+Booster",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm800889",
+   "name": "Simplified Chinese Pearl & Diamond Gift Box Set",
+   "nameFr": null,
+   "setName": "Exclusivité chinoise",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 121.28,
+   "lowEUR": 90,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 26 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=Simplified+Chinese+Pearl+%26+Diamond+Gift+Box+Set",
+     "priceEUR": 90,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=Simplified+Chinese+Pearl+%26+Diamond+Gift+Box+Set",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm804852",
+   "name": "151 Simplified Chinese New Year 2025 Gift Box",
+   "nameFr": null,
+   "setName": "Exclusivité chinoise",
+   "setNameFr": null,
+   "kind": "Coffret",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 84.15,
+   "lowEUR": 74.99,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 11 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=151+Simplified+Chinese+New+Year+2025+Gift+Box",
+     "priceEUR": 74.99,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=151+Simplified+Chinese+New+Year+2025+Gift+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm804858",
+   "name": "CSV1C: Eternal Birth Booster Box",
+   "nameFr": null,
+   "setName": "Eternal Birth Jumbo",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 51.52,
+   "lowEUR": 45,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 13 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CSV1C%3A+Eternal+Birth+Booster+Box",
+     "priceEUR": 45,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CSV1C%3A+Eternal+Birth+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm804859",
+   "name": "CSV1C: Eternal Birth Jumbo Booster Box",
+   "nameFr": null,
+   "setName": "Eternal Birth Jumbo",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 77.95,
+   "lowEUR": 67.95,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 13 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CSV1C%3A+Eternal+Birth+Jumbo+Booster+Box",
+     "priceEUR": 67.95,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CSV1C%3A+Eternal+Birth+Jumbo+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm815987",
+   "name": "CSV2C: Miracle Journey Jumbo Booster Box",
+   "nameFr": null,
+   "setName": "Miracle Journey Jumbo",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 72.4,
+   "lowEUR": 58,
+   "score": 63,
+   "expected": null,
+   "change7": 0.04,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 20 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CSV2C%3A+Miracle+Journey+Jumbo+Booster+Box",
+     "priceEUR": 58,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CSV2C%3A+Miracle+Journey+Jumbo+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  },
+  {
+   "id": "cm821698",
+   "name": "CSV3C: Fearless Terastal Booster Box",
+   "nameFr": null,
+   "setName": "Fearless Terastal Jumbo",
+   "setNameFr": null,
+   "kind": "Display",
+   "image": null,
+   "imageNote": null,
+   "priceEUR": 85.2,
+   "lowEUR": 69,
+   "score": 63,
+   "expected": null,
+   "change7": 0.0,
+   "change30": null,
+   "change90": null,
+   "reasons": [
+    "Offre Cardmarket 19 % sous la cote"
+   ],
+   "risks": [
+    "Peu d'historique : fiabilité plus faible",
+    "Contrefaçons fréquentes : achète à un vendeur très bien noté"
+   ],
+   "shops": [
+    {
+     "name": "Cardmarket",
+     "url": "https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=CSV3C%3A+Fearless+Terastal+Booster+Box",
+     "priceEUR": 69,
+     "note": "Prix d'appel toutes langues ; choisis un vendeur pro ou très bien noté"
+    },
+    {
+     "name": "eBay",
+     "url": "https://www.ebay.fr/sch/i.html?_nkw=CSV3C%3A+Fearless+Terastal+Booster+Box",
+     "priceEUR": null,
+     "note": "Garantie client eBay ; vérifie les ventes réussies avant de payer"
+    }
+   ]
+  }
+ ],
+ "forums": [
+  {
+   "title": "The Giant Professional Grading Thread",
+   "url": "https://www.elitefourum.com/t/the-giant-professional-grading-thread/30930",
+   "views": 437109,
+   "replies": 8397
+  },
+  {
+   "title": "Welcome to Elite Fourum Thread",
+   "url": "https://www.elitefourum.com/t/welcome-to-elite-fourum-thread/11520",
+   "views": 184756,
+   "replies": 5622
+  },
+  {
+   "title": "Show Off Your Error Cards Megathread!",
+   "url": "https://www.elitefourum.com/t/show-off-your-error-cards-megathread/15937",
+   "views": 141203,
+   "replies": 2069
+  },
+  {
+   "title": "Pokemon English Booster Pack Weight Database",
+   "url": "https://www.elitefourum.com/t/pokemon-english-booster-pack-weight-database/33490",
+   "views": 130644,
+   "replies": 168
+  },
+  {
+   "title": "What’s your most recent non-Pokemon purchase?",
+   "url": "https://www.elitefourum.com/t/what-s-your-most-recent-non-pokemon-purchase/45040",
+   "views": 67303,
+   "replies": 1810
+  },
+  {
+   "title": "Eevee & Eeveelution Thread - New Card Releases, General Discussion",
+   "url": "https://www.elitefourum.com/t/eevee-eeveelution-thread-new-card-releases-general-discussion/44101",
+   "views": 54447,
+   "replies": 2230
+  },
+  {
+   "title": "What card do you appreciate today?",
+   "url": "https://www.elitefourum.com/t/what-card-do-you-appreciate-today/58190",
+   "views": 44059,
+   "replies": 1389
+  },
+  {
+   "title": "The Fanatics Collect [formerly PWCC] Megathread",
+   "url": "https://www.elitefourum.com/t/the-fanatics-collect-formerly-pwcc-megathread/49305",
+   "views": 43326,
+   "replies": 1015
+  }
+ ]
+}
